@@ -66,15 +66,26 @@ const AuthProvider = ({ children }) => {
 
             // get and set token 
             if (currentUser) {
-                axios.post('https://book-ocean-bd-server.vercel.app/jwt', { email: currentUser.email })
+                // send Firebase's signed ID token - the updated server verifies
+                // it and takes the email from it, ignoring the `email` field.
+                // `email` is still sent only so the older server version
+                // (which signs whatever it receives) keeps working until the
+                // new server is deployed. Safe to remove after that.
+                currentUser.getIdToken()
+                    .then(idToken => axios.post('https://book-ocean-bd-server.vercel.app/jwt', { idToken, email: currentUser.email }))
                     .then(data => {
-                        // console.log(data.data.token)
                         localStorage.setItem('access-token', data.data.token)
+                        setLoading(false)
+                    })
+                    .catch(err => {
+                        console.error('Failed to get access token', err)
+                        localStorage.removeItem('access-token')
                         setLoading(false)
                     })
             }
             else {
                 localStorage.removeItem('access-token')
+                setLoading(false)
             }
 
         });

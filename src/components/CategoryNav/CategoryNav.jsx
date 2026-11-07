@@ -16,9 +16,9 @@ const CategoryNav = ({ sticky = false }) => {
     return (
         <aside className={`hidden lg:block w-[220px] shrink-0 ${sticky ? 'lg:sticky lg:top-24 lg:self-start' : ''}`}>
             <nav className="flex flex-col h-[450px] rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm">
-                <h1 className="py-4 px-5 font-bold flex items-center gap-2 bg-black text-white tracking-wide text-xs uppercase">
+                <p className="py-4 px-5 font-bold flex items-center gap-2 bg-black text-white tracking-wide text-xs uppercase">
                     <FiGrid size={15} /> All Categories
-                </h1>
+                </p>
                 <div className="flex flex-col gap-y-0.5 py-2 px-2 overflow-y-auto scrollbar-webkit scrollbar-thin">
                     {
                         uniqueCategories.map((category, i) =>

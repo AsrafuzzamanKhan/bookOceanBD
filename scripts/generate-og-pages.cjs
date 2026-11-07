@@ -90,33 +90,119 @@ function replaceMeta(html, regex, replacement) {
   return html.replace(regex, replacement);
 }
 
+// trims to a search-result-sized description (~160 chars) on a word boundary
+function shortDescription(text, fallback) {
+  const plain = (text || "").replace(/\s+/g, " ").trim();
+  if (!plain) return fallback;
+  if (plain.length <= 160) return plain;
+  return `${plain.slice(0, 157).replace(/\s+\S*$/, "")}...`;
+}
+
+function bookDiscountPrice(book) {
+  const price = Number(book.price) || 0;
+  const discountPercent = book.discount ?? 5;
+  return parseInt(price - (price * discountPercent) / 100);
+}
+
+// <script type="application/ld+json"> - "<" escaped so a book description
+// can never close the script tag early
+function jsonLdScript(data) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+// Puts this page's own <title>, description, canonical URL and Open Graph
+// tags into a copy of index.html (search engines and link previews read
+// these straight from the HTML, before any JavaScript runs). `extraHead`
+// is inserted just before </head>.
+function withPageMeta(baseHtml, { title, description, url, image, extraHead = "" }) {
+  let html = baseHtml;
+  html = replaceMeta(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html = replaceMeta(html, metaTagRegex("name", "title"), `<meta name="title" content="${escapeHtml(title)}" />`);
+  html = replaceMeta(html, metaTagRegex("name", "description"), `<meta name="description" content="${escapeHtml(description)}" />`);
+  html = replaceMeta(html, metaTagRegex("property", "og:title"), `<meta property="og:title" content="${escapeHtml(title)}" />`);
+  html = replaceMeta(html, metaTagRegex("property", "og:description"), `<meta property="og:description" content="${escapeHtml(description)}" />`);
+  html = replaceMeta(html, metaTagRegex("property", "og:url"), `<meta property="og:url" content="${escapeHtml(url)}" />`);
+  html = replaceMeta(html, metaTagRegex("name", "twitter:title"), `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
+  if (image) {
+    html = replaceMeta(html, metaTagRegex("property", "og:image"), `<meta property="og:image" content="${escapeHtml(image)}" />`);
+    html = replaceMeta(html, metaTagRegex("name", "twitter:image"), `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
+  }
+  return html.replace("</head>", `    <link rel="canonical" href="${escapeHtml(url)}" />\n    ${extraHead}\n  </head>`);
+}
+
 function buildPageFor(book, baseHtml) {
-  const title = `Buy ${book.name} by ${book.author} | Book Ocean BD`;
-  const description = (book.description || "").replace(/\s+/g, " ").trim().slice(0, 300);
+  const title = `Buy ${book.name}${book.author ? ` by ${book.author}` : ""} | Book Ocean BD`;
+  const description = shortDescription(
+    book.description,
+    `Buy ${book.name}${book.author ? ` by ${book.author}` : ""} - original print book, cash on delivery anywhere in Bangladesh.`
+  );
   const image = book.image || FALLBACK_IMAGE;
   const url = withTrailingSlash(`${SITE_URL}/book/${slugifyName(book.name)}/${book._id}`);
 
-  let html = baseHtml;
+  const available = book.available !== "false";
   // vite.config.js uses base: "/" (root-relative), so every asset reference
   // in the built index.html already resolves correctly regardless of how
   // deep these generated pages live (/book/<name>/<id>/index.html) - no
   // <base> tag shim needed here.
-  html = replaceMeta(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
-  html = replaceMeta(html, metaTagRegex("property", "og:title"), `<meta property="og:title" content="${escapeHtml(title)}" />`);
-  html = replaceMeta(html, metaTagRegex("property", "og:description"), `<meta property="og:description" content="${escapeHtml(description)}" />`);
-  html = replaceMeta(html, metaTagRegex("property", "og:image"), `<meta property="og:image" content="${escapeHtml(image)}" />`);
-  html = replaceMeta(html, metaTagRegex("property", "og:url"), `<meta property="og:url" content="${escapeHtml(url)}" />`);
-  html = replaceMeta(html, metaTagRegex("name", "twitter:title"), `<meta name="twitter:title" content="${escapeHtml(title)}" />`);
-  html = replaceMeta(html, metaTagRegex("name", "twitter:image"), `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
-  return html;
+  const productData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: book.name,
+    image: book.image || undefined,
+    description,
+    category: book.category || undefined,
+    ...(book.author ? { author: { "@type": "Person", name: book.author } } : {}),
+    offers: {
+      "@type": "Offer",
+      url,
+      priceCurrency: "BDT",
+      price: bookDiscountPrice(book),
+      availability: available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "Book Ocean BD" },
+    },
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...(book.category
+        ? [{ "@type": "ListItem", position: 2, name: book.category, item: withTrailingSlash(`${SITE_URL}/books/${encodeURIComponent(book.category)}`) }]
+        : []),
+      { "@type": "ListItem", position: book.category ? 3 : 2, name: book.name, item: url },
+    ],
+  };
+  return withPageMeta(baseHtml, {
+    title,
+    description,
+    url,
+    image,
+    extraHead: `${jsonLdScript(productData)}\n    ${jsonLdScript(breadcrumbs)}`,
+  });
+}
+
+// /books/<category>/ - its own title, description and canonical URL
+function buildCategoryPage(category, count, baseHtml) {
+  const label = category.replace(/\b\w/g, (c) => c.toUpperCase());
+  return withPageMeta(baseHtml, {
+    title: `Buy ${label} Books Online in Bangladesh | Book Ocean BD`,
+    description: `Shop ${count} original ${category} books at Book Ocean BD. Authentic print editions, best prices and cash on delivery anywhere in Bangladesh.`,
+    url: withTrailingSlash(`${SITE_URL}/books/${encodeURIComponent(category)}`),
+  });
+}
+
+// pages that should never appear in search results
+function withNoIndex(baseHtml) {
+  return baseHtml.replace("</head>", `    <meta name="robots" content="noindex, follow" />\n  </head>`);
 }
 
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
   { path: "/books", priority: "0.9", changefreq: "daily" },
-  { path: "/search", priority: "0.5", changefreq: "monthly" },
-  { path: "/login", priority: "0.3", changefreq: "yearly" },
-  { path: "/signup", priority: "0.3", changefreq: "yearly" },
+  // /search, /login and /signup were listed here - they have no content of
+  // their own worth ranking, so they're kept out of the sitemap (and marked
+  // noindex - see NOINDEX_ROUTES)
 ];
 
 // Routes that need a physical index.html on disk purely so a hard
@@ -155,19 +241,39 @@ const SHELL_ROUTES = [
   "/dashboard/myProfile",
 ];
 
-function buildShellPages(baseHtml, categories) {
-  const routes = [
-    ...SHELL_ROUTES,
-    // /books/:category is also dynamic but fully enumerable from the live
-    // category list, same idea as the per-book pages above
-    ...categories.map((category) => `/books/${category}`),
-  ];
+const NOINDEX_PREFIXES = ["/search", "/login", "/signup", "/checkout", "/dashboard"];
+
+function buildShellPages(baseHtml, books) {
   let count = 0;
-  for (const route of routes) {
+  const write = (route, html) => {
     const dir = path.join(DIST_DIR, ...route.split("/").filter(Boolean));
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), baseHtml);
+    fs.writeFileSync(path.join(dir, "index.html"), html);
     count++;
+  };
+
+  for (const route of SHELL_ROUTES) {
+    if (route === "/books") {
+      write(route, withPageMeta(baseHtml, {
+        title: "All Books - Buy Original Books Online in Bangladesh | Book Ocean BD",
+        description: `Browse ${books.length} original print books - fiction, classics, manga, Islamic and more. Cash on delivery anywhere in Bangladesh.`,
+        url: `${SITE_URL}/books/`,
+      }));
+    } else if (NOINDEX_PREFIXES.some((p) => route.startsWith(p))) {
+      write(route, withNoIndex(baseHtml));
+    } else {
+      write(route, baseHtml);
+    }
+  }
+
+  // /books/:category is also dynamic but fully enumerable from the live
+  // category list, same idea as the per-book pages above
+  const counts = books.reduce((acc, b) => {
+    if (b.category) acc[b.category] = (acc[b.category] || 0) + 1;
+    return acc;
+  }, {});
+  for (const [category, n] of Object.entries(counts)) {
+    write(`/books/${category}`, buildCategoryPage(category, n, baseHtml));
   }
   return count;
 }
@@ -248,8 +354,7 @@ async function main() {
   }
   console.log(`[generate-og-pages] done - ${ok} pages generated${skipped ? `, ${skipped} skipped (missing id/name)` : ""}.`);
 
-  const categories = [...new Set(books.map((b) => b.category).filter(Boolean))];
-  const shellCount = buildShellPages(baseHtml, categories);
+  const shellCount = buildShellPages(baseHtml, books);
   console.log(`[generate-og-pages] wrote ${shellCount} SPA shell pages (fixes hard-reload 404s on routes with no matching literal file).`);
 
   const sitemapPath = path.join(DIST_DIR, "sitemap.xml");

@@ -69,6 +69,7 @@ const SignUp = () => {
         <>
             <Helmet>
                 <title>Book Ocean BD | Sign up</title>
+                <meta name="robots" content="noindex, follow" />
             </Helmet>
             <AuthLayout
                 title="Create your account"

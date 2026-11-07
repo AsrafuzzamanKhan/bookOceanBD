@@ -84,6 +84,7 @@ import PrivateRoutes from './components/Routes/PrivateRoutes';
 import AdminRoute from './components/Routes/AdminRoute';
 import CartProvider from './providers/CartProvider/CartProvider';
 import Loading from './Loading/Loading';
+import DashboardLoading from './components/Shared/DashboardLoading/DashboardLoading';
 import ErrorPage from './error-page';
 
 
@@ -157,55 +158,55 @@ const router = createBrowserRouter([
   {
     path: 'dashboard',
 
-    element: <React.Suspense fallback={<Loading />}> <PrivateRoutes> <LazyDashBoardLayout2></LazyDashBoardLayout2></PrivateRoutes></React.Suspense>,
+    element: <React.Suspense fallback={<DashboardLoading fullScreen />}> <PrivateRoutes> <LazyDashBoardLayout2></LazyDashBoardLayout2></PrivateRoutes></React.Suspense>,
     // element: <PrivateRoutes> <DashboardLayout></DashboardLayout></PrivateRoutes>,
     children: [
       {
         path: 'adminhome',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyAdminHome></LazyAdminHome></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminHome></LazyAdminHome></AdminRoute></React.Suspense>
       },
       {
         path: 'addBook',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyAddBooks></LazyAddBooks></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAddBooks></LazyAddBooks></AdminRoute></React.Suspense>
       },
       {
         path: 'addBanner',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyAddBanner></LazyAddBanner></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAddBanner></LazyAddBanner></AdminRoute></React.Suspense>
       },
       {
         path: 'manageBanner',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyManageBanner /></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyManageBanner /></AdminRoute></React.Suspense>
       },
       {
         path: 'manageBooks',
 
-        element: <React.Suspense fallback={<Loading />}> <AdminRoute><LazyManageBooks></LazyManageBooks></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}> <AdminRoute><LazyManageBooks></LazyManageBooks></AdminRoute></React.Suspense>
       },
       {
         path: 'updateBook/:id',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyUpdateBook></LazyUpdateBook></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyUpdateBook></LazyUpdateBook></AdminRoute></React.Suspense>
       },
       {
         path: 'allUsers',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyAllUsers></LazyAllUsers></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAllUsers></LazyAllUsers></AdminRoute></React.Suspense>
 
       },
       {
         path: 'allOrders',
-        element: <React.Suspense fallback={<Loading />}><AdminRoute><LazyAllOrders></LazyAllOrders></AdminRoute></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAllOrders></LazyAllOrders></AdminRoute></React.Suspense>
 
       },
       {
         path: 'userhome',
-        element: <React.Suspense fallback={<Loading />}><LazyUserHome></LazyUserHome></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><LazyUserHome></LazyUserHome></React.Suspense>
       },
       {
         path: 'orderHistory',
-        element: <React.Suspense fallback={<Loading />}><LazyOrderHistory></LazyOrderHistory></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><LazyOrderHistory></LazyOrderHistory></React.Suspense>
       },
       {
         path: 'myProfile',
-        element: <React.Suspense fallback={<Loading />}><LazyMyProfile></LazyMyProfile></React.Suspense>
+        element: <React.Suspense fallback={<DashboardLoading />}><LazyMyProfile></LazyMyProfile></React.Suspense>
       }
     ]
 

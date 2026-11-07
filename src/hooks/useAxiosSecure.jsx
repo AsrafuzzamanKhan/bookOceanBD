@@ -34,8 +34,11 @@ const useAxiosSecure = () => {
         // TypeError in exactly those cases, masking the real error and
         // breaking the promise chain for every caller of axiosSecure
         const status = error.response?.status;
-        // for 401 or 403 logout the user and move the user to the login
-        if (status === 401 || status === 403) {
+        // only 401 (missing/expired login) means "logged out". A 403 just
+        // means "not allowed to do this" (e.g. a non-admin opening an admin
+        // page) - logging the user out for that sent them back to the login
+        // page right after signing in.
+        if (status === 401 && localStorage.getItem('access-token')) {
             await logOut();
             navigate('/login');
         }

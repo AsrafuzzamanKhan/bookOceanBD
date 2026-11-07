@@ -8,7 +8,7 @@ import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { showSuccessToast, showErrorToast } from "../../../utils/toast";
 import { format } from 'date-fns';
 import { Helmet } from "react-helmet-async";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaMapMarkerAlt, FaPhone, FaTruck, FaUser } from "react-icons/fa";
 import { FiArrowRight, FiShoppingBag } from "react-icons/fi";
 import { trackPixelEvent } from "../../../utils/fbPixel";
@@ -84,7 +84,22 @@ const Checkout = () => {
 
 
 
+    // isSubmitting (state) only updates on the next render, so a fast double
+    // click / double Enter could still send two orders. A ref updates
+    // immediately and blocks the second submit.
+    const submittingRef = useRef(false)
+    // one id per checkout - the server uses it to ignore a repeat of the same
+    // order (e.g. a retry after a slow network), so it's only placed and
+    // emailed once
+    const clientOrderIdRef = useRef(
+        (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+    )
+
     const onSubmit = data => {
+        if (submittingRef.current) return
+        submittingRef.current = true
         setIsSubmitting(true)
 
         // save payment insformation to database
@@ -97,7 +112,8 @@ const Checkout = () => {
             cartItems: cart.map(item => item?._id),
             itemNames: cart.map(item => item?.name),
             bookItems: cart.map(item => item?.bookId),
-            status: 'pending'
+            status: 'pending',
+            clientOrderId: clientOrderIdRef.current,
         }
         axiosSecure.post('/orders', order)
             .then(res => {
@@ -124,8 +140,16 @@ const Checkout = () => {
             })
             .catch(err => {
                 console.error(err);
+                // 409 = this cart was already turned into an order (e.g. by a
+                // request that was already on its way) - don't place it again
+                if (err.response?.status === 409) {
+                    refetch();
+                    navigate('/dashboard/orderHistory')
+                    return
+                }
+                submittingRef.current = false
                 setIsSubmitting(false)
-                showErrorToast('Could not place order', 'Please check your connection and try again.')
+                showErrorToast('Could not place order', err.response?.data?.message || 'Please check your connection and try again.')
             })
 
     };

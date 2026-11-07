@@ -16,7 +16,7 @@ import { FaAmazon, FaShoppingCart, FaShareAlt, FaRegCheckCircle } from "react-ic
 
 import useAdmin from "../../hooks/useAdmin";
 import BookDescription from "../BookDescription/BookDescription";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { trackPixelEvent } from "../../utils/fbPixel";
 
 const coverLabels = {
@@ -191,13 +191,44 @@ const BookDetails = () => {
 
     const isAvailable = productDetails?.available === 'true';
 
+    // SEO: one canonical URL per book (with the trailing slash the static
+    // pre-built page uses), a short plain description, and Product data
+    const canonicalUrl = `https://bookoceanbd.com/book/${productDetails?.name?.replace(/\s/g, "_")}/${productDetails?._id}/`;
+    const plainDescription = (productDetails?.description || '').replace(/\s+/g, ' ').trim();
+    const metaDescription = plainDescription
+        ? (plainDescription.length > 160 ? `${plainDescription.slice(0, 157).trimEnd()}...` : plainDescription)
+        : `Buy ${productDetails?.name || 'this book'}${productDetails?.author ? ` by ${productDetails.author}` : ''} - original print, cash on delivery across Bangladesh.`;
+    const productJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: productDetails?.name,
+        image: productDetails?.image,
+        description: plainDescription || undefined,
+        category: productDetails?.category,
+        ...(productDetails?.isbn13 ? { gtin13: String(productDetails.isbn13).replace(/[^0-9]/g, '') } : {}),
+        brand: productDetails?.publisher ? { '@type': 'Brand', name: productDetails.publisher } : undefined,
+        author: productDetails?.author ? { '@type': 'Person', name: productDetails.author } : undefined,
+        offers: {
+            '@type': 'Offer',
+            url: canonicalUrl,
+            priceCurrency: 'BDT',
+            price: Number.isFinite(discountPrice) ? discountPrice : undefined,
+            availability: isAvailable ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: { '@type': 'Organization', name: 'Book Ocean BD' },
+        },
+    };
+
     return (
         <section className="mb-4 pt-[7rem] md:pt-32 lg:pt-[5rem]" >
             <div className="container mx-auto min-h-screen" >
                 <Helmet>
                     <title>Buy {productDetails?.name} by {productDetails?.author} | Book Ocean BD</title>
-                    <meta name="description" content={productDetails?.description} />
-                    <meta name="keywords" content="Original Print Book, Best Book shop in Bangladesh" />
+                    <meta name="description" content={metaDescription} />
+                    <link rel="canonical" href={canonicalUrl} />
+                    {/* structured data - lets Google show the price and
+                        stock status for this book in search results */}
+                    <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
 
                     {/* Open Graph - must use `property`, not `name`, or Facebook/
                         WhatsApp/Messenger crawlers ignore these entirely. Note:
@@ -207,13 +238,13 @@ const BookDetails = () => {
                     <meta property="og:type" content="website" />
                     <meta property="og:site_name" content="Book Ocean BD" />
                     <meta property="og:title" content={`${productDetails?.name} by ${productDetails?.author}`} />
-                    <meta property="og:description" content={productDetails?.description} />
+                    <meta property="og:description" content={metaDescription} />
                     <meta property="og:image" content={productDetails?.image || 'https://i.ibb.co/yhDbPYf/logo2.jpg'} />
-                    <meta property="og:url" content={`https://bookoceanbd.com/book/${productDetails?.name?.replace(/\s/g, "_")}/${productDetails?._id}/`} />
+                    <meta property="og:url" content={canonicalUrl} />
 
                     <meta name="twitter:card" content="summary_large_image" />
                     <meta name="twitter:title" content={`${productDetails?.name} by ${productDetails?.author}`} />
-                    <meta name="twitter:description" content={productDetails?.description} />
+                    <meta name="twitter:description" content={metaDescription} />
                     <meta name="twitter:image" content={productDetails?.image || 'https://i.ibb.co/yhDbPYf/logo2.jpg'} />
                 </Helmet>
 

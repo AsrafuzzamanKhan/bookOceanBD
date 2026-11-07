@@ -67,6 +67,7 @@ const Login = () => {
         <>
             <Helmet>
                 <title>Book Ocean BD | Login</title>
+                <meta name="robots" content="noindex, follow" />
             </Helmet>
             <AuthLayout
                 title="Welcome back"

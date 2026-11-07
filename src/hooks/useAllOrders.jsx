@@ -6,15 +6,13 @@ import useAuth from './useAuth';
 
 const useAllOrders = () => {
     const { user, loading } = useAuth()
-    console.log(user.email)
     const [axiosSecure] = useAxiosSecure()
     const { data: allOrder = [], refetch, isLoading } = useQuery({
         queryKey: ['allOrder'],
-        enabled: !loading,
+        enabled: !loading && !!user?.email,
 
         queryFn: async () => {
             const res = await axiosSecure(`/allOrders`)
-            console.log('All order historey axios ', res)
             return res.data;
             // return res.json();
         },

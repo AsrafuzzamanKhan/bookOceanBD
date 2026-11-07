@@ -23,9 +23,9 @@ const Counter = () => {
             <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-blue-500 text-white overflow-hidden">
                 <div className="flex flex-col md:flex-row items-center gap-6 md:gap-4 px-6 py-8 md:py-10">
                     <div className="flex-1 text-center md:text-left">
-                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight">
+                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight">
                             Explore Our Full Collection
-                        </h1>
+                        </h2>
                         <p className="text-blue-100 mt-2 mb-4 text-sm md:text-base">
                             Thousands of original, verified titles across every genre.
                         </p>

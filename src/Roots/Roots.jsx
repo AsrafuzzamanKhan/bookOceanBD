@@ -2,7 +2,7 @@ import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import Header from "../components/Shared/Header/Header";
 import Footer from "../components/Shared/Footer/Footer";
 import VerifyEmailBanner from "../components/Shared/VerifyEmailBanner/VerifyEmailBanner";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 
 
 const Roots = () => {

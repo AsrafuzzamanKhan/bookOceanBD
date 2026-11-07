@@ -42,7 +42,7 @@ const BookCard = ({ book }) => {
                         <img
                             className={`w-28 object-contain transition-all duration-500 group-hover:scale-105 ${isLoaded ? "opacity-100" : "opacity-0"} ${isOutOfStock ? "grayscale opacity-60" : ""}`}
                             src={thumbnail || image}
-                            alt={name}
+                            alt={`${name}${author ? ` by ${author}` : ""}`}
                             loading="lazy"
                             decoding="async"
                             onLoad={() => setIsLoaded(true)}
@@ -58,10 +58,10 @@ const BookCard = ({ book }) => {
                     {/* text  */}
                     <div className="flex flex-col flex-grow gap-y-2 p-4">
                         <div className="flex-grow">
-                            <h4 className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">{category}</h4>
-                            <h1 className="text-sm font-semibold line-clamp-2 mt-1 leading-snug capitalize group-hover:text-blue-500 transition-colors" title={name}>
+                            <p className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">{category}</p>
+                            <h3 className="text-sm font-semibold line-clamp-2 mt-1 leading-snug capitalize group-hover:text-blue-500 transition-colors" title={name}>
                                 {name}
-                            </h1>
+                            </h3>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 italic">
                                 {cover} • by <span className="text-blue-400 not-italic">{author}</span>
                             </p>

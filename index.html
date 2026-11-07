@@ -36,10 +36,7 @@
       name="description"
       content="Book Ocean BD is a trustworthy Original print online bookshop in Bangladesh. Buy Novel, Story, Islamic, Computer Programming, Children, Fiction, Non fiction, Medical, Engineering, & Text books from the biggest online bookstore at lowest price. Cash on delivery, Happy return policy & Free shipping offer available. Shop Now!"
     />
-    <title>
-      Buy Original Print Book Online - Best Online Book Shop in Bangladesh |
-      Bookoceanbd.com
-    </title>
+    <title>Buy Original Print Book Online - Best Online Book Shop in Bangladesh | Bookoceanbd.com</title>
     <!-- pixel domain verification  -->
     <meta
       name="facebook-domain-verification"
@@ -145,6 +142,42 @@
     </script>
 
     <!-- End Meta Pixel Code -->
+
+    <!-- Structured data: tells Google the site's name/logo/contact details
+         and enables the search box in Google results (sitelinks search) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "OnlineStore"],
+            "@id": "https://bookoceanbd.com/#organization",
+            "name": "Book Ocean BD",
+            "url": "https://bookoceanbd.com/",
+            "logo": "https://i.ibb.co/yhDbPYf/logo2.jpg",
+            "email": "info@bookoceanbd.com",
+            "telephone": "+8801568175528",
+            "areaServed": "BD",
+            "sameAs": [
+              "https://www.facebook.com/bookoceanbd/",
+              "https://www.instagram.com/bookoceanbd/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://bookoceanbd.com/#website",
+            "name": "Book Ocean BD",
+            "url": "https://bookoceanbd.com/",
+            "publisher": { "@id": "https://bookoceanbd.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://bookoceanbd.com/search?query={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>

@@ -4,11 +4,14 @@ import { showSuccessToast, showErrorToast } from "../../../utils/toast";
 import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { resizeImageFile, uploadToCloudinary } from '../../../utils/image';
+import { useQueryClient } from '@tanstack/react-query';
 
 const AddBanner = () => {
     const [axiosSecure] = useAxiosSecure()
     const [addLoading, setAddLoading] = useState(false)
-    const { register, reset, handleSubmit } = useForm();
+    const { register, reset, handleSubmit, watch } = useForm();
+    const queryClient = useQueryClient()
+    const selectedType = watch('promo')
 
     // Banners were previously uploaded as-is (raw admin-exported PNGs, 74-131KB
     // each, no resizing) and shown eagerly on the homepage hero - directly
@@ -31,7 +34,13 @@ const AddBanner = () => {
             const res = await axiosSecure.post('/banners', newBannerItem)
             if (res.data.insertedId) {
                 reset()
-                showSuccessToast('Banner is added successfully!!!')
+                // refresh the home page / Manage Banner list right away
+                queryClient.invalidateQueries({ queryKey: ['bannerData'] })
+                const removed = res.data.removed || []
+                showSuccessToast(
+                    'Banner is added successfully!!!',
+                    removed.length ? `Replaced the oldest ${promo} banner${removed.length > 1 ? 's' : ''}: ${removed.join(', ')}` : undefined
+                )
             }
         } catch (err) {
             console.error(err);
@@ -89,6 +98,13 @@ const AddBanner = () => {
                                     <option value="hero">Hero</option>
                                     <option value="promo">promo</option>
                                 </select>
+                                <span className="label-text-alt mt-2 text-gray-500 dark:text-gray-400">
+                                    {selectedType === 'promo'
+                                        ? 'The home page shows 2 promo banners - adding one replaces the oldest promo.'
+                                        : selectedType === 'hero'
+                                            ? 'The hero slider shows 5 banners - adding one replaces the oldest hero banner.'
+                                            : 'Hero keeps the 5 newest banners, promo keeps the 2 newest. Adding one replaces the oldest of that type.'}
+                                </span>
 
                             </div>
                             {/* category  */}
