@@ -167,7 +167,7 @@ const RevenueChart = ({ data, loading }) => {
                                 aria-label={`${d.label}: ${money(d.revenue)}, ${d.orders} orders`}
                             >
                                 <div
-                                    className={`w-full max-w-[28px] rounded-t ${hover === i ? 'bg-blue-700 dark:bg-blue-300' : 'bg-blue-600 dark:bg-blue-400'}`}
+                                    className={`w-full max-w-[28px] rounded-t ${hover === i ? 'bg-blue-700 dark:bg-blue-300' : 'bg-brand dark:bg-blue-400'}`}
                                     style={{ height: d.revenue > 0 ? `max(${(d.revenue / top) * 100}%, 3px)` : '0' }}
                                 />
                             </div>
@@ -396,7 +396,7 @@ const AdminHome = () => {
                                 </button>
                             ))}
                         </div>
-                        <Link to="/dashboard/addBook" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white">
+                        <Link to="/dashboard/addBook" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-brand hover:bg-brand-hover text-white">
                             <FiPlus size={16} /> Add book
                         </Link>
                     </div>

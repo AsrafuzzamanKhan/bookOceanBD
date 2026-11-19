@@ -18,13 +18,14 @@ const ThemeToggle = () => {
 
     return (
         <div className="dropdown dropdown-bottom dropdown-end">
-            <label
+            <div
                 tabIndex={0}
                 className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full cursor-pointer hover:bg-white/10 transition-colors"
+                role="button"
                 aria-label="Change theme"
             >
                 <ClosedIcon className="text-lg md:text-xl" />
-            </label>
+            </div>
 
             <ul tabIndex={0} className="dropdown-content z-[1] mt-3 w-44 rounded-xl shadow-2xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 py-1.5">
                 {OPTIONS.map(({ value, label, icon: Icon }) => (

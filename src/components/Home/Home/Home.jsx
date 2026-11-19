@@ -6,7 +6,8 @@ import Hero from "../Hero/Hero";
 import LatestBook from "../LatestBook/LatestBook";
 import Services from "../Services/Services";
 import Trending from "../Trending/Trending";
-import RamadanSpecial from '../RamadanSpecial/RamdanSpecial';
+import IslamicBooks from '../IslamicBooks/IslamicBooks';
+import AboutStore from '../AboutStore/AboutStore';
 
 const Home = () => {
     return (
@@ -16,7 +17,7 @@ const Home = () => {
             <Helmet>
                 <link rel="canonical" href="https://bookoceanbd.com/" />
             </Helmet>
-            <h1 className="sr-only">Book Ocean BD - Buy Original Books Online in Bangladesh</h1>
+            <h1 className="sr-only">Online Book Shop in Bangladesh – Buy Original Books</h1>
             <React.Suspense fallback={
                 <span className="loading loading-bars loading-lg"></span>
             }><Hero />
@@ -24,8 +25,9 @@ const Home = () => {
             <Services></Services>
             <Counter />
             <Trending></Trending>
-            <RamadanSpecial />
+            <IslamicBooks />
             <LatestBook></LatestBook>
+            <AboutStore />
         </>
     );
 };

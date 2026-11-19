@@ -1,4 +1,6 @@
+import { useState } from "react";
 import PropTypes from "prop-types";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 const coverLabels = {
     hardcover: 'Hardcover',
@@ -6,55 +8,101 @@ const coverLabels = {
     'leather bound': 'Leather Bound',
 };
 
-// Takes the book as a prop from BookDetails.jsx rather than fetching its
-// own copy - it used to independently re-derive it from the shared
-// all-books list (useBookData), but that list no longer carries
-// description/language/publisher/isbn/dimensions/etc (see GET /books on
-// the server - trimmed down to only what listing/card views need), so this
-// component was silently showing a blank description and partial specs
-// for every book. BookDetails.jsx already fetches the one full record this
-// page needs via GET /books/:id; reusing that here instead of a second,
-// incomplete fetch is both the fix and the right shape for it regardless.
+// Descriptions are pasted from Amazon and often start with leftover section
+// labels ("Product description Review ...") - drop those so the text starts
+// with the actual description.
+// Amazon copy-pastes also carry invisible direction marks (U+200E etc.)
+const stripMarks = (text = '') => String(text).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+
+const cleanDescription = (text = '') =>
+    stripMarks(text)
+        .replace(/^\s*product description\s*/i, '')
+        .replace(/^\s*(?:[Rr]eview|[Aa]bout the [Aa]uthor)\s+(?=[A-Z"'“])/, '')
+        .trim();
+
+const capitalizeFirst = (value) => (typeof value === 'string' && value ? value.charAt(0).toUpperCase() + value.slice(1) : value);
+
+// Publisher is sometimes pasted with its labels, e.g.
+// "Publisher : Corsair Publication date : 12 December 2019"
+const parsePublisher = (value = '') => {
+    const raw = stripMarks(value).replace(/^\s*publisher\s*:\s*/i, '');
+    const [publisher, published] = raw.split(/\s*publication date\s*:\s*/i);
+    return { publisher: publisher?.trim(), published: published?.trim() };
+};
+
+const COLLAPSED_CHARS = 700;
+
+// Takes the book as a prop from BookDetails.jsx (which fetches the full
+// record via GET /books/:id) - the shared all-books list doesn't include
+// description/specs.
 const BookDescription = ({ book }) => {
+    const [expanded, setExpanded] = useState(false);
     if (!book) return null;
 
+    const description = cleanDescription(book.description);
+    const isLong = description.length > COLLAPSED_CHARS;
+    const { publisher, published } = parsePublisher(book.publisher);
+
     const specs = [
-        ['Title', book.name],
         ['Author', book.author],
-        ['Language', book.language],
-        ['Publisher', book.publisher],
-        ['Cover', coverLabels[book.cover] || book.cover],
-        ['Pages', book.page && `${book.page} Pages`],
+        ['Publisher', publisher],
+        ['Published', published],
+        ['Language', capitalizeFirst(book.language)],
+        ['Format', coverLabels[book.cover] || book.cover],
+        ['Pages', book.page && String(book.page).replace(/\s*pages?/i, '')],
         ['ISBN-10', book.isbn10],
         ['ISBN-13', book.isbn13],
-        ['Item Weight', book.itemWeight],
+        ['Weight', book.itemWeight],
         ['Dimensions', book.dimensions],
     ].filter(([, value]) => value);
 
     return (
-        <section className='px-[2vw] lg:px-0 mt-8'>
-            {/* description  */}
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-0 rounded-2xl shadow-sm p-6 md:p-8 mb-6">
-                <h3 className="text-lg font-bold mb-3">Description</h3>
-                <p className="whitespace-normal text-sm md:text-[15px] tracking-wide leading-7 text-gray-600 dark:text-gray-300">
-                    {book.description}
-                </p>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mt-10">
+            {/* description */}
+            <section className="lg:col-span-7 lg:order-2 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 md:p-8" aria-labelledby="about-book">
+                <h2 id="about-book" className="text-xl font-bold text-gray-900 dark:text-white">About this book</h2>
+                {description ? (
+                    <>
+                        <div className="relative mt-4">
+                            <p
+                                id="book-description"
+                                className={`text-[15px] leading-7 text-gray-700 dark:text-gray-300 whitespace-pre-line max-w-prose ${!expanded && isLong ? 'line-clamp-[9]' : ''}`}
+                            >
+                                {description}
+                            </p>
+                            {!expanded && isLong && (
+                                <div className="pointer-events-none absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-white dark:from-gray-800" aria-hidden="true" />
+                            )}
+                        </div>
+                        {isLong && (
+                            <button
+                                onClick={() => setExpanded(!expanded)}
+                                aria-expanded={expanded}
+                                aria-controls="book-description"
+                                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                            >
+                                {expanded ? <>Show less <FiChevronUp /></> : <>Read more <FiChevronDown /></>}
+                            </button>
+                        )}
+                    </>
+                ) : (
+                    <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">No description available for this book yet.</p>
+                )}
+            </section>
 
-            {/* details  */}
-            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-0 rounded-2xl shadow-sm p-6 md:p-8">
-                <h1 className='text-lg font-bold mb-4'>Book Details</h1>
-
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+            {/* specs */}
+            <section className="lg:col-span-5 lg:order-1 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 md:p-8 self-start" aria-labelledby="book-details">
+                <h2 id="book-details" className="text-xl font-bold text-gray-900 dark:text-white">Book details</h2>
+                <dl className="mt-4 divide-y divide-gray-100 dark:divide-gray-700">
                     {specs.map(([label, value]) => (
-                        <div key={label} className="flex justify-between gap-4 py-2.5 border-b border-gray-100 dark:border-gray-700">
-                            <dt className="text-sm text-gray-500 dark:text-gray-400">{label}</dt>
-                            <dd className="text-sm font-medium text-right">{value}</dd>
+                        <div key={label} className="flex justify-between gap-6 py-3">
+                            <dt className="text-sm text-gray-500 dark:text-gray-400 shrink-0">{label}</dt>
+                            <dd className="text-sm font-medium text-gray-900 dark:text-gray-100 text-right break-words">{value}</dd>
                         </div>
                     ))}
                 </dl>
-            </div>
-        </section>
+            </section>
+        </div>
     )
 }
 

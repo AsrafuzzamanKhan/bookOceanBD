@@ -56,36 +56,12 @@ body {
   color: #0b9fd4;
   background-color: rgb(230, 231, 231);
 }
-@layer base {
-  .h2 {
-    @apply text-3xl capitalize;
-  }
+/* The old custom .btn / .input / .btn-accent / .h2 / .grad classes were
+   removed: .btn and .input have the same names as daisyUI's own classes and
+   overrode them (the .input one caused near-invisible text on dark inputs),
+   and the rest were unused. Use the <Button> component (components/Shared/
+   Button) and daisyUI's input classes instead. */
 
-  .grad {
-    @apply bg-gradient-to-t from-[#1F2126] to-[#33363D] drop-shadow-2xl;
-  }
-
-  .btn {
-    @apply h-[50px] flex justify-center items-center rounded-[8px] px-10 py-[10px] text-sm uppercase font-bold;
-  }
-
-  .btn-accent {
-    @apply bg-accent text-primary hover:bg-accent-hover transition-all;
-  }
-
-  /* was `text-primary` (the brand's near-black #151618, no dark variant) -
-     this class name collides with daisyUI's own .input, and this fixed color
-     was silently overriding daisyUI's theme-aware text color on every
-     dark:bg-* input across the site, rendering typed text almost invisible
-     (near-black on a dark input background). That's also why so many inputs
-     elsewhere had a `dark:bg-white` override - not a design choice, a
-     workaround to keep this always-dark text readable by forcing the
-     background to stay light too. text-gray-900 dark:text-white matches the
-     rest of the app's actual theme instead. */
-  .input {
-    @apply h-[50px] rounded-[8px] w-full outline-none px-6 text-gray-900 dark:text-white;
-  }
-}
 /* In your CSS file */
 .skeleton {
   background-color: #e2e8f0;
@@ -255,4 +231,19 @@ body {
 :root.dark .boc-btn-cancel:hover {
   background: #4b5563 !important;
   /* gray-600 */
+}
+/* ---------- space for the fixed site header ----------
+   Header.jsx measures its real height and sets --header-h; these defaults
+   are only used for the first paint before that runs. Use .pt-header on a
+   page's outer element instead of guessing a padding-top. */
+:root {
+  --header-h: 120px; /* phones/tablets: main bar + search row */
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 105px; /* desktop: main bar + category row */
+  }
+}
+.pt-header {
+  padding-top: calc(var(--header-h) + 1rem);
 }

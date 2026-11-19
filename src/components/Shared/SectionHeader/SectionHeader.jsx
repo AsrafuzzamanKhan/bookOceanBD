@@ -3,7 +3,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import PropTypes from 'prop-types';
 
 // Consistent "title + optional subtitle + View all" header used above every
-// book carousel on the Home page (Trending, LatestBook, RamadanSpecial) so
+// book carousel on the Home page (Trending, LatestBook, IslamicBooks) so
 // the sections read as one system instead of each rolling its own heading.
 const SectionHeader = ({ title, subtitle, viewAllTo }) => (
     <div className="flex items-end justify-between gap-4 mb-5">
@@ -14,7 +14,7 @@ const SectionHeader = ({ title, subtitle, viewAllTo }) => (
         {viewAllTo && (
             <Link
                 to={viewAllTo}
-                className="hidden xl:inline-flex items-center gap-1 text-sm font-semibold text-blue-500 hover:text-blue-600 shrink-0 whitespace-nowrap"
+                className="hidden xl:inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-600 shrink-0 whitespace-nowrap"
             >
                 View all <FiArrowRight size={14} />
             </Link>

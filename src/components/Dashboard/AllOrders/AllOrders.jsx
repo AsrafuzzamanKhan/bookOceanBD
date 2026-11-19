@@ -133,7 +133,7 @@ const AllOrders = () => {
                                 type="button"
                                 onClick={() => setStatusFilter(key)}
                                 className={`inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-full border transition-colors duration-200 ${isActive
-                                    ? 'bg-blue-600 border-blue-600 text-white'
+                                    ? 'bg-brand border-blue-600 text-white'
                                     : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-blue-300 dark:hover:border-blue-400'}`}
                             >
                                 {label}
@@ -190,7 +190,7 @@ const AllOrders = () => {
                         <button
                             type="button"
                             onClick={() => { setDateFrom(''); setDateTo(''); }}
-                            className="text-sm font-medium text-blue-500 hover:underline"
+                            className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
                         >
                             Clear dates
                         </button>
@@ -221,7 +221,7 @@ const AllOrders = () => {
                         <button
                             type="button"
                             onClick={clearAllFilters}
-                            className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                            className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
                         >
                             Clear filters
                         </button>

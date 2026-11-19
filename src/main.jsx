@@ -57,7 +57,7 @@ const LazyCheckout = React.lazy(() => import('./components/Dashboard/Checkout/Ch
 // meaning every visitor downloaded the entire admin dashboard (add/manage
 // book forms, banner management, user/order management, CSV export, etc.)
 // whether they'd ever see it or not.
-const LazyDashBoardLayout2 = React.lazy(() => import('./components/Layout/DashBoardLayout2/DashBoardLayout2'));
+const LazyDashboardLayout = React.lazy(() => import('./components/Layout/DashboardLayout/DashboardLayout'));
 const LazyManageBooks = React.lazy(() => import('./components/Dashboard/ManageBooks/ManageBooks'));
 const LazyAdminHome = React.lazy(() => import('./components/Dashboard/AdminHome/AdminHome'));
 const LazyAddBooks = React.lazy(() => import('./components/Dashboard/AddBook/AddBooks'));
@@ -158,7 +158,7 @@ const router = createBrowserRouter([
   {
     path: 'dashboard',
 
-    element: <React.Suspense fallback={<DashboardLoading fullScreen />}> <PrivateRoutes> <LazyDashBoardLayout2></LazyDashBoardLayout2></PrivateRoutes></React.Suspense>,
+    element: <React.Suspense fallback={<DashboardLoading fullScreen />}> <PrivateRoutes> <LazyDashboardLayout></LazyDashboardLayout></PrivateRoutes></React.Suspense>,
     // element: <PrivateRoutes> <DashboardLayout></DashboardLayout></PrivateRoutes>,
     children: [
       {

@@ -5,12 +5,18 @@ import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { resizeImageFile, uploadToCloudinary } from '../../../utils/image';
 import { useQueryClient } from '@tanstack/react-query';
+import useBookData from '../../../hooks/useBookData';
+import { normalizeCategory } from '../../../utils/category';
 
 const AddBanner = () => {
     const [axiosSecure] = useAxiosSecure()
     const [addLoading, setAddLoading] = useState(false)
     const { register, reset, handleSubmit, watch } = useForm();
     const queryClient = useQueryClient()
+    // categories come from the real book list, so a banner's "Shop now"
+    // link always points at a category page that actually has books
+    const [booksData] = useBookData()
+    const categories = [...new Set(booksData.map(b => normalizeCategory(b.category)).filter(Boolean))].sort()
     const selectedType = watch('promo')
 
     // Banners were previously uploaded as-is (raw admin-exported PNGs, 74-131KB
@@ -30,7 +36,7 @@ const AddBanner = () => {
 
             const imaURL = imgResponse.data.display_url;
             const { name, discount, author, category, promo } = data;
-            const newBannerItem = { name, category, image: imaURL, author, discount, promo }
+            const newBannerItem = { name, category: normalizeCategory(category), image: imaURL, author, discount, promo }
             const res = await axiosSecure.post('/banners', newBannerItem)
             if (res.data.insertedId) {
                 reset()
@@ -56,7 +62,7 @@ const AddBanner = () => {
             </Helmet>
             <div className="mb-[30px] pt-28 md:pt-28 lg:pt-0 xl:pt-24 min-h-screen">
                 <div className=' items-center  mb-8 flex flex-col'>
-                    <h1 className=' bg-slate-800 text-white px-8 py-3 rounded'>Add Banner</h1>
+                    <h1 className=' bg-gray-800 text-white px-8 py-3 rounded'>Add Banner</h1>
                 </div>
                 <div className='w-full flex items-center justify-center'>
                     <div className=" w-full lg:w-1/2 border p-4 shadow-2xl rounded-[8px] dark:text-white dark:border-0   ">
@@ -93,8 +99,8 @@ const AddBanner = () => {
                                     <span className="label-text font-semibold">Type*</span>
 
                                 </label>
-                                <select defaultValue='Pick one' className="select select-bordered uppercase"  {...register("promo", { required: true })}>
-                                    <option disabled >Pick one</option>
+                                <select defaultValue='' className="select select-bordered uppercase"  {...register("promo", { required: true })}>
+                                    <option value="" disabled>Pick one</option>
                                     <option value="hero">Hero</option>
                                     <option value="promo">promo</option>
                                 </select>
@@ -114,19 +120,11 @@ const AddBanner = () => {
                                         <span className="label-text font-semibold">Category*</span>
 
                                     </label>
-                                    <select defaultValue='Pick one' className="select select-bordered uppercase"  {...register("category", { required: true })}>
-                                        <option disabled >Pick one</option>
-                                        <option>Fantasy</option>
-                                        <option>Horror</option>
-                                        <option>Romance</option>
-                                        <option>Fiction</option>
-                                        <option>Comics</option>
-                                        <option>Manga</option>
-                                        <option>Islamic</option>
-                                        <option>Mythology</option>
-                                        <option>Non-Fiction</option>
-                                        <option>Crime</option>
-                                        <option>Classic</option>
+                                    <select defaultValue='' className="select select-bordered uppercase"  {...register("category", { required: true })}>
+                                        <option value="" disabled>Pick one</option>
+                                        {categories.map(c => (
+                                            <option key={c} value={c} className="capitalize">{c}</option>
+                                        ))}
                                     </select>
 
                                 </div>

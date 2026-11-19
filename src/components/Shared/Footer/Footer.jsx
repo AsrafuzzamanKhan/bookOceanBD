@@ -6,6 +6,7 @@ import {
     FaShieldAlt, FaTruck, FaBookOpen, FaBoxOpen,
 } from 'react-icons/fa';
 import { showSuccessToast, showWarningToast } from '../../../utils/toast';
+import Button from '../Button/Button';
 
 const quickLinks = [
     { to: '/', label: 'Home' },
@@ -45,7 +46,7 @@ const Footer = () => {
     };
 
     return (
-        <footer className='pt-16 bg-slate-950 text-white/[.8]'>
+        <footer className='pt-16 bg-gray-950 text-white/[.8]'>
             <div className='container mx-auto px-4'>
                 {/* newsletter */}
                 <div className='text-center max-w-xl mx-auto mb-14'>
@@ -57,11 +58,13 @@ const Footer = () => {
                             value={newsletterEmail}
                             onChange={(e) => setNewsletterEmail(e.target.value)}
                             placeholder='Your email address'
+                            aria-label='Email address'
+                            autoComplete='email'
                             className='flex-1 px-4 py-3 rounded-lg bg-white text-black outline-none focus:ring-2 focus:ring-blue-400'
                         />
-                        <button className='px-8 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-semibold duration-300'>
+                        <Button type='submit' size='lg' className='px-8'>
                             Subscribe
-                        </button>
+                        </Button>
                     </form>
                 </div>
 

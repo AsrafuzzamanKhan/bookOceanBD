@@ -4,7 +4,7 @@ import BookSlider from "../../BookSlider/BookSlider";
 import SectionHeader from "../../Shared/SectionHeader/SectionHeader";
 
 
-const RamadanSpecial = () => {
+const IslamicBooks = () => {
     const [booksData] = useBookData();
     // console.log(booksData);
     const IslamicBook = booksData.filter(item => item.category === 'islamic')
@@ -32,4 +32,4 @@ const RamadanSpecial = () => {
     );
 };
 
-export default RamadanSpecial;
+export default IslamicBooks;

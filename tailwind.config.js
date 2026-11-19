@@ -8,13 +8,18 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // Design tokens. Use these instead of picking a Tailwind blue by eye:
+      //   bg-brand / hover:bg-brand-hover  - filled buttons, badges, active pills
+      //   bg-brand-soft                     - light tinted backgrounds
+      // Text links on page surfaces: text-blue-600 dark:text-blue-400.
+      // (Removed the unused yellow "accent" and "body" colours.)
       colors: {
-        body: "#1D1F23",
-        primary: "#151618",
-        accent: {
-          DEFAULT: "#F6CD46",
-          hover: "#E1B72E",
+        brand: {
+          DEFAULT: "#2563eb", // blue-600 - white text on it passes contrast (5.2:1)
+          hover: "#1d4ed8", // blue-700
+          soft: "#eff6ff", // blue-50
         },
+        primary: "#151618", // near-black panel colour (mobile category menu)
       },
       backgroundImage: {
         mainSlider: "url('img/mainSlider_bg.png')",
@@ -45,10 +50,10 @@ export default {
       const newUtilities = {
         ".scrollbar-thin": {
           scrollbarWidth: "thin",
-          scrokkbarcolor: "rgb(31 29 29) white",
+          scrollbarColor: "rgb(31 41 55) transparent",
         },
         ".scrollbar-webkit": {
-          "&::-webkit-scroolbar": {
+          "&::-webkit-scrollbar": {
             width: "8px",
           },
           "&::-webkit-scrollbar-track": {
@@ -56,7 +61,7 @@ export default {
           },
           "&::-webkit-scrollbar-thumb": {
             backgroundColor: "rgb(31 41 55)",
-            borderRadious: "20px",
+            borderRadius: "20px",
             border: "1px solid white",
           },
         },

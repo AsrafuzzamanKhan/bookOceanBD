@@ -98,7 +98,7 @@ const NotificationBell = () => {
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2">
                                         <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{n.title}</p>
-                                        {!n.read && <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>}
+                                        {!n.read && <span className="w-2 h-2 rounded-full bg-brand shrink-0"></span>}
                                     </div>
                                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-2">{n.message}</p>
                                     <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">

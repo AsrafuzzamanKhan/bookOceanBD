@@ -7,13 +7,22 @@ import 'swiper/css/navigation';
 // import required modules
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import BookCard from '../BookCard/BookCard';
+import { useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 const BookSlider = ({ data }) => {
+    // pause while hovered or while a book in the row has keyboard focus, and
+    // never auto-advance for visitors who ask for reduced motion (WCAG 2.2.2)
+    const reduceMotion = useReducedMotion();
+    const swiperRef = useRef(null);
     return (
         <Swiper
-            autoplay={{
+            onSwiper={(swiper) => { swiperRef.current = swiper; }}
+            autoplay={reduceMotion ? false : {
                 delay: 6000,
-
+                pauseOnMouseEnter: true,
             }}
+            onFocus={() => swiperRef.current?.autoplay?.pause?.()}
+            onBlur={() => swiperRef.current?.autoplay?.resume?.()}
             // pagination={{
             //     clickable: true,
             // }}

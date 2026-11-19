@@ -11,7 +11,9 @@ const BookCard = ({ book }) => {
     // to 5 for any book that predates this field
     const discountPercent = discount ?? 5;
     const discountPrice = parseInt(price - (price * discountPercent) / 100);
-    const isOutOfStock = available === 'false';
+    // a book with no price yet can't be bought online - treat it like out of stock
+    const hasPrice = Number(price) > 0;
+    const isOutOfStock = available === 'false' || !hasPrice;
 
     return (
         <div className="h-full">
@@ -20,12 +22,12 @@ const BookCard = ({ book }) => {
 
                     {/* badges  */}
                     {newBook === 'true' && (
-                        <div className="absolute bg-blue-500 text-white text-[10px] font-bold uppercase top-3 right-3 rounded-full px-2 py-0.5 z-10 shadow-sm">
+                        <div className="absolute bg-brand text-white text-[10px] font-bold uppercase top-3 right-3 rounded-full px-2 py-0.5 z-10 shadow-sm">
                             new
                         </div>
                     )}
                     {!isOutOfStock && discountPercent > 0 && (
-                        <div className="absolute bg-orange-400 text-white text-[10px] font-bold uppercase top-3 left-3 rounded-full px-2 py-0.5 z-10 shadow-sm">
+                        <div className="absolute bg-orange-700 text-white text-[10px] font-bold uppercase top-3 left-3 rounded-full px-2 py-0.5 z-10 shadow-sm">
                             {discountPercent}% off
                         </div>
                     )}
@@ -58,23 +60,23 @@ const BookCard = ({ book }) => {
                     {/* text  */}
                     <div className="flex flex-col flex-grow gap-y-2 p-4">
                         <div className="flex-grow">
-                            <p className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">{category}</p>
+                            <p className="text-[11px] font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">{category}</p>
                             <h3 className="text-sm font-semibold line-clamp-2 mt-1 leading-snug capitalize group-hover:text-blue-500 transition-colors" title={name}>
                                 {name}
                             </h3>
                             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 italic">
-                                {cover} • by <span className="text-blue-400 not-italic">{author}</span>
+                                {['paperback', 'hardcover', 'leather bound'].includes(cover) ? `${cover} • ` : ''}by <span className="text-blue-700 dark:text-blue-400 not-italic">{author}</span>
                             </p>
                         </div>
 
                         {/* price  */}
                         <div className="mt-auto border-t pt-3 dark:border-gray-700">
                             {isOutOfStock ? (
-                                <p className="text-sm font-bold text-orange-400 uppercase">Out of Stock</p>
+                                <p className="text-sm font-bold text-orange-700 dark:text-orange-400 uppercase">{hasPrice ? 'Out of Stock' : 'Price on request'}</p>
                             ) : (
                                 <div className="flex items-baseline gap-2">
                                     <span className="text-lg font-bold text-blue-600 dark:text-blue-400">৳{discountPrice}</span>
-                                    <span className="text-[11px] line-through text-gray-400">৳{price}</span>
+                                    <span className="text-[11px] line-through text-gray-500 dark:text-gray-400">৳{price}</span>
                                 </div>
                             )}
                         </div>

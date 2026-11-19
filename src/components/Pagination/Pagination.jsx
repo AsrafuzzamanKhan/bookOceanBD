@@ -31,7 +31,7 @@ function getPageNumbers(currentPage, totalPages, delta = 1) {
 
 const BASE_BTN = 'min-w-[36px] h-9 px-2 rounded-md text-sm font-medium duration-200 flex items-center justify-center';
 const INACTIVE_BTN = 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700';
-const ACTIVE_BTN = 'bg-blue-500 text-white border border-blue-500';
+const ACTIVE_BTN = 'bg-brand text-white border border-brand';
 
 const Pagination = ({ totalPosts, postsPerPage, setCurrentPage, currentPage }) => {
     const totalPages = Math.max(1, Math.ceil(totalPosts / postsPerPage));

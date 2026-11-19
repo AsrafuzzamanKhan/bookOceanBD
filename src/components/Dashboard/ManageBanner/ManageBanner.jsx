@@ -35,7 +35,7 @@ const ManageBanner = () => {
             </Helmet>
             <div className="mb-[30px] pt-20 md:pt-28 lg:pt-0 xl:pt-24 min-h-screen">
                 <div className='items-center  mb-8 flex flex-col'>
-                    <h1 className=' bg-slate-800 text-white px-8 py-3 rounded'>Manage Banner</h1>
+                    <h1 className=' bg-gray-800 text-white px-8 py-3 rounded'>Manage Banner</h1>
                 </div>
                 <div className="px-[2vw] md:px-0 pb-12">
                     <div className="overflow-x-auto border">

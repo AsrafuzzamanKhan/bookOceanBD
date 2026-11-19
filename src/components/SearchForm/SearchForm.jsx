@@ -60,12 +60,13 @@ const SearchForm = () => {
                 onChange={handleSearchInput}
                 type="text"
                 placeholder="Search by book name or author..."
+                aria-label="Search books by name or author"
                 className="w-full h-11 rounded-full bg-white/10 focus:bg-white text-white focus:text-gray-900 placeholder:text-white/50 focus:placeholder:text-gray-400 pl-5 pr-12 outline-none ring-1 ring-white/10 focus:ring-2 focus:ring-blue-400 transition-all duration-200"
             />
             <button
                 type="submit"
                 aria-label="Search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 hover:bg-blue-600 text-white transition-colors"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-brand hover:bg-brand-hover text-white transition-colors"
             >
                 <FiSearch size={16} />
             </button>

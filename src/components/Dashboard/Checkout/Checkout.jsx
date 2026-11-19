@@ -8,10 +8,11 @@ import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { showSuccessToast, showErrorToast } from "../../../utils/toast";
 import { format } from 'date-fns';
 import { Helmet } from "react-helmet-async";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaMapMarkerAlt, FaPhone, FaTruck, FaUser } from "react-icons/fa";
 import { FiArrowRight, FiShoppingBag } from "react-icons/fi";
 import { trackPixelEvent } from "../../../utils/fbPixel";
+import Button from "../../Shared/Button/Button";
 
 const NORMAL_DELIVERY_CHARGE = { dhaka: 80, outside: 100 };
 const HEAVY_DELIVERY_CHARGE = { dhaka: 100, outside: 120 };
@@ -97,6 +98,22 @@ const Checkout = () => {
             : `${Date.now()}-${Math.random().toString(36).slice(2)}`
     )
 
+    // InitiateCheckout - once per visit to checkout, as soon as the cart is known
+    const checkoutTrackedRef = useRef(false)
+    useEffect(() => {
+        if (checkoutTrackedRef.current || cart.length === 0) return
+        checkoutTrackedRef.current = true
+        trackPixelEvent('InitiateCheckout', {
+            content_ids: cart.map(item => item?.bookId),
+            contents: cart.map(item => ({ id: item?.bookId, quantity: item?.quantity || 1 })),
+            content_type: 'product',
+            num_items: totalItemCount,
+            value: total,
+            currency: 'BDT',
+        })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cart.length])
+
     const onSubmit = data => {
         if (submittingRef.current) return
         submittingRef.current = true
@@ -117,18 +134,24 @@ const Checkout = () => {
         }
         axiosSecure.post('/orders', order)
             .then(res => {
-                console.log(res.data);
                 if (res.data.insertResult.insertedId) {
                     // real Purchase event - the single most valuable signal
                     // for Meta ad optimization, fired only on an actually
-                    // confirmed order (see src/utils/fbPixel.js)
-                    trackPixelEvent('Purchase', {
-                        value: totalAmount,
-                        currency: 'BDT',
-                        content_ids: cart.map(item => item?._id),
-                        content_type: 'product',
-                        num_items: totalItemCount,
-                    });
+                    // confirmed order (see src/utils/fbPixel.js). Skipped when
+                    // the server says this order already existed (a retry), so
+                    // one order is never counted twice. IDs are BOOK ids (same
+                    // as ViewContent/AddToCart), not cart-line ids, so Meta can
+                    // match the purchase to the books that were viewed.
+                    if (!res.data.duplicate) {
+                        trackPixelEvent('Purchase', {
+                            value: totalAmount,
+                            currency: 'BDT',
+                            content_ids: cart.map(item => item?.bookId),
+                            contents: cart.map(item => ({ id: item?.bookId, quantity: item?.quantity || 1 })),
+                            content_type: 'product',
+                            num_items: totalItemCount,
+                        });
+                    }
 
                     reset();
                     refetch();
@@ -155,7 +178,7 @@ const Checkout = () => {
     };
 
     return (
-        <div className="pt-32 md:pt-32 lg:pt-24 pb-16 bg-gray-50 dark:bg-gray-950/40 min-h-screen">
+        <div className="pt-header pb-16 bg-gray-50 dark:bg-gray-950/40 min-h-screen">
             <Helmet>
                 <title>Book Ocean BD | Checkout</title>
             </Helmet>
@@ -172,7 +195,7 @@ const Checkout = () => {
                         <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">Add a few books before checking out.</p>
                         <Link
                             to="/"
-                            className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                            className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
                         >
                             Browse books <FiArrowRight size={16} />
                         </Link>
@@ -309,15 +332,9 @@ const Checkout = () => {
                                     <div className="text-center text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-3">
                                         *** Cash on Delivery ***
                                     </div>
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                                    >
-                                        {isSubmitting
-                                            ? <span className="loading loading-bars loading-md"></span>
-                                            : <>Confirm order <FiArrowRight size={16} /></>}
-                                    </button>
+                                    <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
+                                        {isSubmitting ? 'Placing order...' : <>Confirm order <FiArrowRight size={16} aria-hidden="true" /></>}
+                                    </Button>
                                 </div>
                             </div>
                         </div>

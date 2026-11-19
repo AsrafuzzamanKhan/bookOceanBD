@@ -56,7 +56,7 @@ const DashboardLoading = ({ fullScreen = false }) => {
     return (
         <div className="min-h-screen bg-white dark:bg-gray-950">
             <div className="w-full bg-black py-3 lg:py-4 px-2 fixed lg:relative top-0 z-40 lg:mb-[30px] flex items-center min-h-[64px]">
-                <div className="w-12 h-12 rounded-lg bg-slate-800" />
+                <div className="w-12 h-12 rounded-lg bg-gray-800" />
                 <div className="flex-1 px-2">
                     <img src={logo} alt="Book Ocean BD" className="mx-auto w-64" />
                 </div>

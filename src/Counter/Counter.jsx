@@ -41,9 +41,9 @@ const Counter = () => {
                             <div className="grid grid-cols-3 gap-3 md:gap-4">
                                 {stats.map(({ label, value }) => (
                                     <div key={label} className="flex flex-col items-center justify-center gap-1 bg-white/10 backdrop-blur-sm rounded-xl py-5 md:py-7">
-                                        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
+                                        <p className="text-2xl md:text-3xl lg:text-4xl font-bold">
                                             {counterOnScroll && <CountUp start={0} end={value} duration={2.75}></CountUp>}+
-                                        </h2>
+                                        </p>
                                         <p className="text-xs md:text-sm font-medium text-blue-100">{label}</p>
                                     </div>
                                 ))}

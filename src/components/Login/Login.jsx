@@ -134,7 +134,7 @@ const Login = () => {
                     <button
                         type="submit"
                         disabled={loginLoading}
-                        className="mt-1 flex h-12 w-full items-center justify-center rounded-xl bg-blue-600 font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-70"
+                        className="mt-1 flex h-12 w-full items-center justify-center rounded-xl bg-brand font-semibold text-white shadow-sm transition hover:bg-brand-hover disabled:opacity-70"
                     >
                         {loginLoading
                             ? <span className="loading loading-bars loading-md"></span>

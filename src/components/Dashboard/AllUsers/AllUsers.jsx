@@ -106,7 +106,7 @@ const AllUsers = () => {
 
             <div className="mb-[30px] pt-24 md:pt-28 lg:pt-0 xl:pt-24 min-h-screen px-2 lg:px-0">
                 <div className='flex flex-col items-center mb-8'>
-                    <h1 className='bg-slate-800 text-white px-8 py-3 rounded'>Total Users: {sortedUsers.length}</h1>
+                    <h1 className='bg-gray-800 text-white px-8 py-3 rounded'>Total Users: {sortedUsers.length}</h1>
                 </div>
 
                 {/* role filter - flex-wrap so it stays fully reachable on
@@ -117,7 +117,7 @@ const AllUsers = () => {
                             key={key}
                             onClick={() => { setRoleFilter(key); setCurrentPage(1); }}
                             className={`text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full duration-200 ${roleFilter === key
-                                ? 'bg-slate-800 text-white'
+                                ? 'bg-gray-800 text-white'
                                 : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                         >
                             {label} ({count})
@@ -146,7 +146,7 @@ const AllUsers = () => {
                             <button
                                 type="button"
                                 onClick={clearFilters}
-                                className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                                className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
                             >
                                 Clear filters
                             </button>

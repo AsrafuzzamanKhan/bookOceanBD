@@ -70,7 +70,7 @@ const SearchBook = () => {
     const currentResults = allResults.slice(startIndex, startIndex + RESULTS_PER_PAGE);
 
     return (
-        <div className="mb-[30px] pt-28 md:pt-28 lg:pt-24  min-h-screen">
+        <div className="mb-[30px] pt-header  min-h-screen">
             <div className=" container mx-auto">
                 <div className="flex gap-x-[30px] ">
                     {/* category nav  */}

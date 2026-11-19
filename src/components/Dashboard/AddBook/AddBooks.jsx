@@ -97,7 +97,7 @@ const AddBooks = () => {
             </Helmet>
             <div className="mb-[30px] pt-28 md:pt-28 lg:pt-0 xl:pt-24 min-h-screen">
                 <div className='mb-4 flex flex-col items-center '>
-                    <h1 className=' bg-slate-800 text-white px-8 py-3 rounded'>Add Book</h1>
+                    <h1 className=' bg-gray-800 text-white px-8 py-3 rounded'>Add Book</h1>
                 </div>
                 <div className='w-full flex items-center justify-center dark:text-white text-black'>
                     <div className=" w-full lg:w-1/2 border p-4 shadow-2xl rounded-[8px] dark:text-white dark:border-0">

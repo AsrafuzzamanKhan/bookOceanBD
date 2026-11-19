@@ -13,12 +13,18 @@ const Roots = () => {
     return (
         <div>
             <Helmet>
-                <title>Buy Original Books Online in Bangladesh | Book Ocean BD</title>
-                <meta name="description" content="Shop authentic books from various genres at Book Ocean BD. Nationwide delivery, pre-ordering available. Enjoy original print editions at competitive prices. Order now!" />
+                <title>Online Book Shop in Bangladesh | Book Ocean BD</title>
+                <meta name="description" content="Buy original print books online in Bangladesh – fiction, classics, manga, Islamic books and Amazon pre-orders. Cash on delivery across the country. Shop now!" />
             </Helmet>
+            {/* keyboard users: jump past the header straight to the page */}
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:text-gray-900 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline focus:outline-2 focus:outline-blue-600">
+                Skip to content
+            </a>
             {noHeaderFooter || <Header></Header>}
             <ScrollRestoration />
-            <Outlet></Outlet>
+            <main id="main-content" tabIndex={-1} className="outline-none">
+                <Outlet></Outlet>
+            </main>
             {noHeaderFooter || <Footer />}
             <VerifyEmailBanner />
         </div>

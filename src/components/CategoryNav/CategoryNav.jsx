@@ -1,39 +1,49 @@
 import { NavLink } from "react-router-dom";
-import { FiGrid } from "react-icons/fi";
-import useBookData from "../../hooks/useBookData";
 import PropTypes from "prop-types";
+import useCategories from "../../hooks/useCategories";
 
-// sticky: keeps the sidebar in view while the book grid next to it scrolls -
-// wanted on the category/listing pages (Books, Book, SearchBook) but not on
-// the Home page, where it sits inside the short hero section and doesn't
-// need to follow the scroll.
+// Desktop category sidebar (home hero + book listing pages).
+// sticky: follows the scroll next to a long book grid (listing pages);
+// on the home page it sits beside the hero slider at the slider's height.
+const itemClass = ({ isActive }) =>
+    `group flex items-center justify-between gap-2 pl-3 pr-2 py-2 rounded-lg text-sm border-l-2 ${isActive
+        ? 'border-brand bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold'
+        : 'border-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60 hover:text-gray-900 dark:hover:text-white'}`;
+
+const countClass = 'shrink-0 min-w-[28px] text-center text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-[.active]:bg-blue-100';
+
 const CategoryNav = ({ sticky = false }) => {
-    const [booksData] = useBookData()
+    const { categories, total, loading } = useCategories();
 
-    // Extract unique category types
-    const uniqueCategories = [...new Set(booksData.map(item => item.category))];
-    // console.log(uniqueCategories)
     return (
-        <aside className={`hidden lg:block w-[220px] shrink-0 ${sticky ? 'lg:sticky lg:top-24 lg:self-start' : ''}`}>
-            <nav className="flex flex-col h-[450px] rounded-xl overflow-hidden bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm">
-                <p className="py-4 px-5 font-bold flex items-center gap-2 bg-black text-white tracking-wide text-xs uppercase">
-                    <FiGrid size={15} /> All Categories
-                </p>
-                <div className="flex flex-col gap-y-0.5 py-2 px-2 overflow-y-auto scrollbar-webkit scrollbar-thin">
-                    {
-                        uniqueCategories.map((category, i) =>
-
-                            <NavLink
-                                className={({ isActive }) => `capitalize text-sm px-3 py-2 rounded-lg tracking-wide duration-200 ${isActive
-                                    ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold'
-                                    : 'text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700'}`}
-                                to={`/books/${category}`}
-                                key={i}>
-                                {category} Books
-                            </NavLink>)
-                    }
-
+        <aside className={`hidden lg:block w-[230px] shrink-0 ${sticky ? 'lg:sticky lg:self-start' : ''}`} style={sticky ? { top: 'calc(var(--header-h, 8rem) + 1rem)' } : undefined}>
+            <nav
+                aria-label="Book categories"
+                className={`flex flex-col rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${sticky ? 'max-h-[calc(100vh-var(--header-h,8rem)-2rem)]' : 'h-[450px]'}`}
+            >
+                <div className="px-4 pt-4 pb-3 border-b border-gray-100 dark:border-gray-700">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">Categories</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{loading ? 'Loading...' : `${categories.length} categories · ${total.toLocaleString()} books`}</p>
                 </div>
+                <ul className="flex flex-col gap-0.5 p-2 overflow-y-auto scrollbar-thin scrollbar-webkit">
+                    <li>
+                        <NavLink to="/books" end className={itemClass}>
+                            <span>All books</span>
+                            <span className={countClass}>{total || ''}</span>
+                        </NavLink>
+                    </li>
+                    {loading && Array.from({ length: 8 }).map((_, i) => (
+                        <li key={i} className="h-8 mx-1 my-0.5 rounded-lg bg-gray-100 dark:bg-gray-700 animate-pulse" aria-hidden="true" />
+                    ))}
+                    {categories.map(({ slug, label, count }) => (
+                        <li key={slug}>
+                            <NavLink to={`/books/${slug}`} className={itemClass}>
+                                <span className="truncate">{label}</span>
+                                <span className={countClass}>{count}</span>
+                            </NavLink>
+                        </li>
+                    ))}
+                </ul>
             </nav>
         </aside>
     );

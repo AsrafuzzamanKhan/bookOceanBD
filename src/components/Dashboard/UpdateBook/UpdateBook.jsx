@@ -125,10 +125,10 @@ const UpdateBook = () => {
                 <title>Book Ocean BD || Update book</title>
             </Helmet>
             <div className='pt-24 items-center  mb-8 flex flex-col'>
-                <p className=' bg-slate-800 text-white px-8 py-3 rounded'>Update Book</p>
+                <p className=' bg-gray-800 text-white px-8 py-3 rounded'>Update Book</p>
             </div>
             <div className='w-full flex items-center justify-center'>
-                <div className="w-full lg:w-1/2 border dark:border-none dark:bg-slate-900 p-4 shadow-2xl rounded-[4px] text-black dark:text-white">
+                <div className="w-full lg:w-1/2 border dark:border-none dark:bg-gray-900 p-4 shadow-2xl rounded-[4px] text-black dark:text-white">
                     <form onSubmit={handleSubmit(onSubmit)} >
                         {/* name  */}
                         <div className="form-control w-full">
@@ -155,7 +155,7 @@ const UpdateBook = () => {
                                 <select
                                     defaultValue={productDetails?.category}
                                     className="select select-bordered capitalize"  {...register("category", { required: true })}>
-                                    <option disabled >Pick one</option>
+                                    <option value="" disabled>Pick one</option>
                                     <option value='barnes & noble'>barnes & noble</option>
                                     <option value='biography'>biography</option>
                                     <option value="children's">children's</option>
@@ -195,7 +195,7 @@ const UpdateBook = () => {
 
                                 </label>
                                 <select defaultValue={productDetails?.cover} className="select select-bordered capitalize"  {...register("cover", { required: true })}>
-                                    <option disabled >Pick one</option>
+                                    <option value="" disabled>Pick one</option>
                                     <option value="hardcover">Hardcover</option>
                                     <option value="paperback">Paperback</option>
                                     <option value="leather bound">Leather Bound</option>
@@ -241,7 +241,7 @@ const UpdateBook = () => {
                                     explicitly re-pick True/False overwrote newBook with the literal
                                     string "Pick one" instead of preserving it. */}
                                 <select defaultValue={productDetails?.newBook} className="select select-bordered uppercase"  {...register("new", { required: true })}>
-                                    <option disabled >Pick one</option>
+                                    <option value="" disabled>Pick one</option>
                                     <option value="true">True</option>
                                     <option value="false">False</option>
                                 </select>
@@ -254,7 +254,7 @@ const UpdateBook = () => {
 
                                 </label>
                                 <select defaultValue={productDetails?.best} className="select select-bordered uppercase"  {...register("best", { required: true })}>
-                                    <option disabled >Pick one</option>
+                                    <option value="" disabled>Pick one</option>
                                     <option value="true">True</option>
                                     <option value="false">False</option>
                                 </select>
@@ -376,7 +376,7 @@ const UpdateBook = () => {
                                     <span className="loading loading-ball loading-sm"></span>
                                     <span className="loading loading-ball loading-md"></span>
                                     <span className="loading loading-ball loading-lg"></span></div>
-                                    : <> <input className=" bg-black w-full text-white mt-4 py-3 rounded duration-300 uppercase cursor-pointer hover:bg-slate-800" type="submit" value="Update Book" /></>
+                                    : <> <input className=" bg-black w-full text-white mt-4 py-3 rounded duration-300 uppercase cursor-pointer hover:bg-gray-800" type="submit" value="Update Book" /></>
                             }
                         </div>
 

@@ -121,7 +121,7 @@ const ProfileForm = ({ user, profile, axiosSecure, updateUserProfile, refreshUse
                 <button
                     type="submit"
                     disabled={isSaving}
-                    className="mt-2 h-12 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="mt-2 h-12 rounded-xl font-semibold bg-brand hover:bg-brand-hover text-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     {isSaving ? 'Saving...' : 'Save changes'}
                 </button>
@@ -213,12 +213,12 @@ const ChangePasswordForm = ({ user, changePassword, resetPassword }) => {
                 <button
                     type="submit"
                     disabled={isSaving}
-                    className="h-12 rounded-xl font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="h-12 rounded-xl font-semibold bg-brand hover:bg-brand-hover text-white transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     {isSaving ? 'Updating...' : 'Update password'}
                 </button>
 
-                <button type="button" onClick={handleForgotPassword} className="text-xs text-blue-500 hover:underline text-center">
+                <button type="button" onClick={handleForgotPassword} className="text-xs text-blue-600 dark:text-blue-400 hover:underline text-center">
                     Forgot your current password? Send a reset email instead.
                 </button>
             </form>

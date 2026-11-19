@@ -70,7 +70,7 @@ const CartItem = ({ item }) => {
                         <Link
                             className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate mt-0.5"
                             to={bookLink}
-                        >by <span className="text-blue-500">{item.author}</span></Link>
+                        >by <span className="text-blue-600 dark:text-blue-400">{item.author}</span></Link>
                     </div>
                     <button
                         onClick={() => handleCartRemove(item)}

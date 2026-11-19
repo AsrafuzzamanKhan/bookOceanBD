@@ -204,13 +204,13 @@ const ManageBooks = () => {
 
             <div className="mb-[30px] pt-24 md:pt-28 lg:pt-0 xl:pt-24 min-h-screen">
                 <div className='flex flex-col items-center  mb-8 '>
-                    <p className=' bg-slate-800 text-white px-8 py-3 rounded'>
+                    <p className=' bg-gray-800 text-white px-8 py-3 rounded'>
                         Manage Books: {sortedBooks.length}{sortedBooks.length !== booksData.length ? ` of ${booksData.length}` : ''}
                     </p>
 
                 </div>
                 {/* search  */}
-                <div className="flex flex-col sm:flex-row items-center justify-center bg-slate-300 dark:bg-gray-800 py-4 px-4 rounded gap-2 sm:gap-4">
+                <div className="flex flex-col sm:flex-row items-center justify-center bg-gray-300 dark:bg-gray-800 py-4 px-4 rounded gap-2 sm:gap-4">
                     <label htmlFor="book-filter" className="text-md font-semibold dark:text-white shrink-0">Search:</label>
                     <input
                         id="book-filter"
@@ -229,7 +229,7 @@ const ManageBooks = () => {
                     <button
                         onClick={() => setCategoryFilter('all')}
                         className={`text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full duration-200 ${categoryFilter === 'all'
-                            ? 'bg-slate-800 text-white'
+                            ? 'bg-gray-800 text-white'
                             : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                     >
                         All ({searchedBooks.filter(availabilityMatches).length})
@@ -239,7 +239,7 @@ const ManageBooks = () => {
                             key={cat}
                             onClick={() => setCategoryFilter(cat)}
                             className={`text-xs sm:text-sm font-semibold capitalize px-3 py-1.5 rounded-full duration-200 ${categoryFilter === cat
-                                ? 'bg-slate-800 text-white'
+                                ? 'bg-gray-800 text-white'
                                 : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                         >
                             {cat} ({categoryCounts[cat] ?? 0})
@@ -258,7 +258,7 @@ const ManageBooks = () => {
                             key={key}
                             onClick={() => setAvailabilityFilter(key)}
                             className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full duration-200 ${availabilityFilter === key
-                                ? 'bg-blue-500 text-white'
+                                ? 'bg-brand text-white'
                                 : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                         >
                             {label}
@@ -281,7 +281,7 @@ const ManageBooks = () => {
                             <button
                                 onClick={() => handleSyncSheet(false)}
                                 disabled={syncing}
-                                className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-slate-800 text-white hover:bg-slate-700 duration-200 disabled:opacity-50"
+                                className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-gray-800 text-white hover:bg-gray-700 duration-200 disabled:opacity-50"
                             >
                                 <FaSync size={12} /> {syncing ? 'Syncing...' : 'Sync Now'}
                             </button>
@@ -297,7 +297,7 @@ const ManageBooks = () => {
                         <div className="text-sm dark:text-white">
                             <div className="flex flex-wrap gap-4 mb-3">
                                 <span>Rows processed: <strong>{syncResult.totalRows}</strong></span>
-                                <span className="text-blue-500">Updated: <strong>{syncResult.updated}</strong></span>
+                                <span className="text-blue-600 dark:text-blue-400">Updated: <strong>{syncResult.updated}</strong></span>
                                 <span className="text-green-500">{syncResult.dryRun ? 'Would create' : 'Created'}: <strong>{syncResult.created}</strong></span>
                             </div>
                             {syncResult.newlyCreated?.length > 0 && (
@@ -334,7 +334,7 @@ const ManageBooks = () => {
                             </thead>
                             <tbody>
                                 {groupedRows.map(row => row.type === 'category' ? (
-                                    <tr key={row.key} className="bg-slate-200 dark:bg-gray-700">
+                                    <tr key={row.key} className="bg-gray-200 dark:bg-gray-700">
                                         <td colSpan={8} className="font-semibold capitalize py-2 px-3">
                                             {row.category || 'Uncategorized'}
                                             <span className="font-normal text-xs text-gray-500 dark:text-gray-300"> ({categoryCounts[row.category] ?? 0})</span>
@@ -386,7 +386,7 @@ const ManageBooks = () => {
                     screen here with no visible way to reach them */}
                 <div className="lg:hidden flex flex-col gap-3">
                     {groupedRows.map(row => row.type === 'category' ? (
-                        <div key={row.key} className="bg-slate-200 dark:bg-gray-700 rounded-lg px-4 py-2 font-semibold capitalize text-gray-900 dark:text-white">
+                        <div key={row.key} className="bg-gray-200 dark:bg-gray-700 rounded-lg px-4 py-2 font-semibold capitalize text-gray-900 dark:text-white">
                             {row.category || 'Uncategorized'}
                             <span className="font-normal text-xs text-gray-500 dark:text-gray-300"> ({categoryCounts[row.category] ?? 0})</span>
                         </div>
@@ -432,7 +432,7 @@ const ManageBooks = () => {
                         <button
                             type="button"
                             onClick={() => { setSearchTerm(''); setCategoryFilter('all'); setAvailabilityFilter('all'); }}
-                            className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                            className="inline-flex items-center gap-2 bg-brand hover:bg-brand-hover text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
                         >
                             Clear filters
                         </button>

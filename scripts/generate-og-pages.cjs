@@ -118,7 +118,7 @@ function withPageMeta(baseHtml, { title, description, url, image, extraHead = ""
   let html = baseHtml;
   html = replaceMeta(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = replaceMeta(html, metaTagRegex("name", "title"), `<meta name="title" content="${escapeHtml(title)}" />`);
-  html = replaceMeta(html, metaTagRegex("name", "description"), `<meta name="description" content="${escapeHtml(description)}" />`);
+  html = replaceMeta(html, metaTagRegex("name", "description"), `<meta name="description" content="${escapeHtml(description)}" data-rh="true" />`);
   html = replaceMeta(html, metaTagRegex("property", "og:title"), `<meta property="og:title" content="${escapeHtml(title)}" />`);
   html = replaceMeta(html, metaTagRegex("property", "og:description"), `<meta property="og:description" content="${escapeHtml(description)}" />`);
   html = replaceMeta(html, metaTagRegex("property", "og:url"), `<meta property="og:url" content="${escapeHtml(url)}" />`);
@@ -355,6 +355,28 @@ async function main() {
   console.log(`[generate-og-pages] done - ${ok} pages generated${skipped ? `, ${skipped} skipped (missing id/name)` : ""}.`);
 
   const shellCount = buildShellPages(baseHtml, books);
+
+  // /authorbooks/<author>/ - a real page file per author with its own title,
+  // so direct visits, refreshes and link previews never depend on the host's
+  // catch-all fallback (and never show the home page's title)
+  const authorCounts = books.reduce((acc, b) => {
+    const a = (b.author || "").trim();
+    // skip names that can't be a single folder name
+    if (a && !/[\/\\?%*:|"<>]/.test(a) && a !== "." && a !== "..") acc[a] = (acc[a] || 0) + 1;
+    return acc;
+  }, {});
+  let authorPages = 0;
+  for (const [author, n] of Object.entries(authorCounts)) {
+    const dir = path.join(DIST_DIR, "authorbooks", author);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), withPageMeta(baseHtml, {
+      title: `Books by ${author} - Buy Online in Bangladesh | Book Ocean BD`,
+      description: `Shop ${n} original book${n === 1 ? "" : "s"} by ${author} at Book Ocean BD. Authentic print editions with cash on delivery across Bangladesh.`,
+      url: withTrailingSlash(`${SITE_URL}/authorbooks/${encodeURIComponent(author)}`),
+    }));
+    authorPages++;
+  }
+  console.log(`[generate-og-pages] wrote ${authorPages} author pages.`);
   console.log(`[generate-og-pages] wrote ${shellCount} SPA shell pages (fixes hard-reload 404s on routes with no matching literal file).`);
 
   const sitemapPath = path.join(DIST_DIR, "sitemap.xml");

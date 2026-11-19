@@ -23,7 +23,7 @@ const SkeletonCard = () => (
 
 const Loading = () => {
     return (
-        <div className="min-h-screen pt-24 md:pt-28 pb-16 bg-white dark:bg-gray-950">
+        <div className="min-h-screen pt-header pb-16 bg-white dark:bg-gray-950">
             <div className="container mx-auto px-[2vw] md:px-4">
                 {/* title bar placeholder */}
                 <div className="h-6 w-40 sm:w-56 rounded bg-gray-200 dark:bg-gray-700 animate-pulse mb-6" />
