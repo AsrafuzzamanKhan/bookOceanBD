@@ -1,6 +1,5 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useState } from 'react';
 
-import useCart from "../../hooks/useCart";
 
 // create context 
 export const CartContext = createContext();

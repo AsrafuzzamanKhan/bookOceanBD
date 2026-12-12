@@ -2,7 +2,6 @@ import FadeIn from "../../../Animation/FadeIn";
 import useBookData from "../../../hooks/useBookData";
 import BookSlider from "../../BookSlider/BookSlider";
 import SectionHeader from "../../Shared/SectionHeader/SectionHeader";
-import GoogleAds from "../../GoogleAds/GoogleAds";
 // import GoogleAds from "../../GoogleAds/GoogleAds";
 
 const Trending = () => {

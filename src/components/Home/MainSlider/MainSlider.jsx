@@ -1,4 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { optimizedImage } from "../../../utils/imageUrl";
 // import '../../../style/slider.css'
 // Import Swiper styles
 import 'swiper/css';
@@ -83,7 +84,7 @@ const MainSlider = () => {
                                     <span className="loading loading-bars loading-lg"></span>
                                 }>
                                     <div className='flex-1 mx-auto p-2 md:p-0'>
-                                        <img className='w-52 lg:w-72 drop-shadow-xl' src={slide.image} alt={slide.name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                                        <img className='w-52 lg:w-72 drop-shadow-xl' src={optimizedImage(slide.image, 900)} alt={slide.name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
                                     </div>
                                 </React.Suspense>
                             </div>

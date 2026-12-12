@@ -98,6 +98,14 @@ function shortDescription(text, fallback) {
   return `${plain.slice(0, 157).replace(/\s+\S*$/, "")}...`;
 }
 
+// same as src/utils/imageUrl.js: a right-sized WebP/AVIF from Cloudinary
+function optimizedImage(url, width = 640) {
+  if (typeof url !== "string" || !url.includes("res.cloudinary.com") || !url.includes("/image/upload/")) return url;
+  const [base, rest] = url.split("/image/upload/");
+  if (/^[a-z]{1,3}_[^/]+\//.test(rest) && !/^v\d+\//.test(rest)) return url;
+  return `${base}/image/upload/f_auto,q_auto,c_limit,w_${width}/${rest}`;
+}
+
 function bookDiscountPrice(book) {
   const price = Number(book.price) || 0;
   const discountPercent = book.discount ?? 5;
@@ -173,12 +181,14 @@ function buildPageFor(book, baseHtml) {
       { "@type": "ListItem", position: book.category ? 3 : 2, name: book.name, item: url },
     ],
   };
+  // start downloading the cover before any JavaScript runs
+  const preload = book.image ? `<link rel="preload" as="image" href="${escapeHtml(optimizedImage(book.image, 640))}" fetchpriority="high" />\n    ` : "";
   return withPageMeta(baseHtml, {
     title,
     description,
     url,
     image,
-    extraHead: `${jsonLdScript(productData)}\n    ${jsonLdScript(breadcrumbs)}`,
+    extraHead: `${preload}${jsonLdScript(productData)}\n    ${jsonLdScript(breadcrumbs)}`,
   });
 }
 

@@ -35,7 +35,7 @@ const COLLAPSED_CHARS = 700;
 // Takes the book as a prop from BookDetails.jsx (which fetches the full
 // record via GET /books/:id) - the shared all-books list doesn't include
 // description/specs.
-const BookDescription = ({ book }) => {
+const BookDescription = ({ book, loading = false }) => {
     const [expanded, setExpanded] = useState(false);
     if (!book) return null;
 
@@ -61,7 +61,11 @@ const BookDescription = ({ book }) => {
             {/* description */}
             <section className="lg:col-span-7 lg:order-2 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 md:p-8" aria-labelledby="about-book">
                 <h2 id="about-book" className="text-xl font-bold text-gray-900 dark:text-white">About this book</h2>
-                {description ? (
+                {loading ? (
+                    <div className="mt-4 space-y-2.5 animate-pulse" aria-label="Loading description">
+                        {[100, 95, 98, 90, 60].map((w, i) => <div key={i} className="h-3.5 rounded bg-gray-200 dark:bg-gray-700" style={{ width: `${w}%` }} />)}
+                    </div>
+                ) : description ? (
                     <>
                         <div className="relative mt-4">
                             <p
@@ -107,6 +111,7 @@ const BookDescription = ({ book }) => {
 }
 
 BookDescription.propTypes = {
+    loading: PropTypes.bool,
     book: PropTypes.shape({
         name: PropTypes.string,
         author: PropTypes.string,

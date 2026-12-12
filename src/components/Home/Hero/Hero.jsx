@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { optimizedImage } from "../../../utils/imageUrl";
 import { FiArrowRight } from "react-icons/fi";
 import CategoryNav from "../../CategoryNav/CategoryNav";
 import MainSlider from "../MainSlider/MainSlider";
@@ -43,7 +44,7 @@ const Hero = () => {
                                             </div>
 
                                             <div className='flex-1 w-full flex justify-center items-center '>
-                                                <img className='w-[110px] object-contain group-hover:scale-105 transition-transform duration-300' src={item.image} alt={item.name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                                                <img className='w-[110px] object-contain group-hover:scale-105 transition-transform duration-300' src={optimizedImage(item.image, 900)} alt={item.name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
                                             </div>
 
                                         </Link>

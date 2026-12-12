@@ -1,12 +1,33 @@
 import { Link } from "react-router-dom";
 import PropTypes from 'prop-types';
-import { useState } from "react";
+import { optimizedImage } from "../../utils/imageUrl";
+import { useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 
 const BookCard = ({ book }) => {
     const { _id, name, author, price, image, thumbnail, available, newBook, category, cover, discount } = book;
 
     const [isLoaded, setIsLoaded] = useState(false);
+
+    // Start loading the book page's data and full cover as soon as the
+    // pointer hovers / a finger touches the card, so by the time the click
+    // lands the cover is usually already downloaded.
+    const queryClient = useQueryClient();
+    const prefetched = useRef(false);
+    const prefetchDetails = () => {
+        if (prefetched.current) return;
+        prefetched.current = true;
+        if (image) new Image().src = optimizedImage(image, 640);
+        queryClient.prefetchQuery({
+            queryKey: ['book', _id],
+            queryFn: async () => {
+                const res = await fetch(`https://book-ocean-bd-server.vercel.app/books/${_id}`);
+                if (!res.ok) return null;
+                return res.json();
+            },
+        });
+    };
     // per-book discount, replacing the old site-wide fixed 5% - falls back
     // to 5 for any book that predates this field
     const discountPercent = discount ?? 5;
@@ -17,7 +38,7 @@ const BookCard = ({ book }) => {
 
     return (
         <div className="h-full">
-            <Link to={`/book/${name.replace(/\s/g, "_")}/${_id}`} >
+            <Link to={`/book/${name.replace(/\s/g, "_")}/${_id}`} onMouseEnter={prefetchDetails} onTouchStart={prefetchDetails} onFocus={prefetchDetails}>
                 <div className="dark:bg-gray-800 dark:text-white border border-gray-100 dark:border-0 w-full h-[380px] rounded-xl shadow-sm hover:shadow-lg relative group overflow-hidden flex flex-col transition-shadow duration-300">
 
                     {/* badges  */}
@@ -43,7 +64,7 @@ const BookCard = ({ book }) => {
 
                         <img
                             className={`w-28 object-contain transition-all duration-500 group-hover:scale-105 ${isLoaded ? "opacity-100" : "opacity-0"} ${isOutOfStock ? "grayscale opacity-60" : ""}`}
-                            src={thumbnail || image}
+                            src={optimizedImage(thumbnail || image, 320)}
                             alt={`${name}${author ? ` by ${author}` : ""}`}
                             loading="lazy"
                             decoding="async"

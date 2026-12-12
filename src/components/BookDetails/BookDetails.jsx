@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { optimizedImage } from "../../utils/imageUrl";
 import RelatedBooks from "../RelatedBooks/RelatedBooks";
 import { showSuccessToast, showErrorToast, showConfirm } from "../../utils/toast";
 import useAuth from "../../hooks/useAuth";
@@ -46,6 +47,10 @@ const BookDetails = () => {
 
     // click-to-zoom lightbox for the cover image
     const [fullImg, setFullImg] = useState(false);
+    // full-size cover finished downloading - reset per book so moving to a
+    // related book shows its thumbnail first, not the previous book's cover
+    const [loadedCoverId, setLoadedCoverId] = useState(null);
+    const coverLoaded = loadedCoverId === id;
     const lightboxRef = useRef(null);
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -70,7 +75,11 @@ const BookDetails = () => {
     // excludes description now (see GET /books on the server) since it's
     // the single largest field on every book and isn't used anywhere else
     // that list feeds; only this page needs it.
-    const { data: productDetails } = useQuery({
+    // While the full record (with description) loads, start from the same
+    // book in the already-loaded/cached book list - so the cover, title and
+    // price show instantly instead of after the request finishes.
+    const queryClient = useQueryClient()
+    const { data: productDetails, isPlaceholderData } = useQuery({
         queryKey: ['book', id],
         queryFn: async () => {
             const res = await fetch(`https://book-ocean-bd-server.vercel.app/books/${id}`)
@@ -78,6 +87,7 @@ const BookDetails = () => {
             return res.json()
         },
         enabled: !!id,
+        placeholderData: () => queryClient.getQueryData(['booksData'])?.find((b) => b._id === id),
     })
     // per-book discount, replacing the old site-wide fixed 5% - falls back
     // to 5 for any book that predates this field
@@ -348,13 +358,36 @@ const BookDetails = () => {
                                     onClick={() => setFullImg(true)}
                                     className="group relative cursor-zoom-in rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                                     aria-label="Zoom into cover image">
-                                    <img
-                                        className={`w-52 md:w-64 lg:w-72 rounded shadow-[0_20px_40px_-12px_rgba(0,0,0,0.35)] ${!isAvailable ? 'grayscale-[40%]' : ''}`}
-                                        src={productDetails?.image}
-                                        alt={`${productDetails?.name} by ${productDetails?.author} - cover`}
-                                        loading="eager"
-                                        fetchpriority="high"
-                                    />
+                                    {/* The small thumbnail is already in the browser cache
+                                        from the book card, so it shows instantly; the full
+                                        cover downloads behind it and fades in once ready,
+                                        instead of an empty box until the big file arrives. */}
+                                    <div className={`relative w-52 md:w-64 lg:w-72 aspect-[2/3] rounded overflow-hidden shadow-[0_20px_40px_-12px_rgba(0,0,0,0.35)] bg-gray-100 dark:bg-gray-700 ${!isAvailable ? 'grayscale-[40%]' : ''}`}>
+                                        {!coverLoaded && (productDetails?.thumbnail || productDetails?.image) && (
+                                            <img
+                                                src={optimizedImage(productDetails?.thumbnail || productDetails?.image, 320)}
+                                                alt=""
+                                                aria-hidden="true"
+                                                className="absolute inset-0 w-full h-full object-contain"
+                                            />
+                                        )}
+                                        {!coverLoaded && !productDetails?.thumbnail && (
+                                            <div className="absolute inset-0 animate-pulse bg-gray-200 dark:bg-gray-700" />
+                                        )}
+                                        <img
+                                            key={productDetails?._id}
+                                            className={`relative w-full h-full object-contain transition-opacity duration-300 ${coverLoaded ? 'opacity-100' : 'opacity-0'}`}
+                                            src={optimizedImage(productDetails?.image, 640)}
+                                            width="288"
+                                            height="432"
+                                            alt={`${productDetails?.name} by ${productDetails?.author} - cover`}
+                                            loading="eager"
+                                            fetchpriority="high"
+                                            decoding="async"
+                                            onLoad={() => setLoadedCoverId(id)}
+                                            onError={() => setLoadedCoverId(id)}
+                                        />
+                                    </div>
                                 </button>
                                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 pointer-events-none">
                                     <FiZoomIn size={13} /> Click to zoom
@@ -473,7 +506,7 @@ const BookDetails = () => {
                 </div>
 
                 {/* description + specs */}
-                <BookDescription book={productDetails} />
+                <BookDescription book={productDetails} loading={isPlaceholderData} />
 
                 {/* related products */}
                 <section>
@@ -489,7 +522,7 @@ const BookDetails = () => {
                 description/related books further down */}
             {showStickyBar && (
                 <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-t border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center gap-3">
-                    <img src={productDetails?.image} alt="" className="w-10 h-14 object-contain rounded shrink-0" />
+                    <img src={optimizedImage(productDetails?.thumbnail || productDetails?.image, 320)} alt="" className="w-10 h-14 object-contain rounded shrink-0" />
                     <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold text-gray-900 dark:text-white truncate capitalize">{productDetails?.name}</p>
                         {isAvailable ? (
@@ -528,7 +561,7 @@ const BookDetails = () => {
                             <FiX size={22} />
                         </button>
                         <img
-                            src={productDetails?.image}
+                            src={optimizedImage(productDetails?.image, 1400)}
                             alt={productDetails?.name}
                             className="max-w-full max-h-[85vh] object-contain rounded shadow-2xl"
                         />

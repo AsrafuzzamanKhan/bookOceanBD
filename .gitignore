@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# build upload packages - rebuild with `npm run build`, never commit
+*.zip

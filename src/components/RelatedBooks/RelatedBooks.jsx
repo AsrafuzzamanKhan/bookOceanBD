@@ -1,7 +1,8 @@
 import useBookData from "../../hooks/useBookData";
 import BookSlider from "../BookSlider/BookSlider";
 // import AdSense from 'react-adsense';
-import GoogleAds from "../GoogleAds/GoogleAds";
+// ads are switched off below - uncomment this together with them
+// import GoogleAds from "../GoogleAds/GoogleAds";
 
 const RelatedBooks = ({ categoryTitle }) => {
     const [booksData] = useBookData()
