@@ -1,32 +1,23 @@
 import { useQuery } from "@tanstack/react-query";
+import { cachedQueryOptions, writeCache } from "../utils/localCache";
 
-
-
+// The whole public book list. Returning visitors get it instantly from
+// localStorage (see utils/localCache.js); it's refreshed in the background
+// once it's older than the app-wide staleTime (5 minutes, main.jsx).
 const useBookData = () => {
-
   const { data: booksData = [], isLoading: loading, refetch } = useQuery({
     queryKey: ['booksData'],
     queryFn: async () => {
       const res = await fetch("https://book-ocean-bd-server.vercel.app/books")
-      return res.json()
-
-    }
+      if (!res.ok) throw new Error(`Books request failed: ${res.status}`)
+      const data = await res.json()
+      writeCache('booksData', data)
+      return data
+    },
+    ...cachedQueryOptions('booksData'),
   })
 
   return [booksData, loading, refetch];
 };
 
 export default useBookData;
-
-// const [booksData, setBooksData] = useState([]);
-// const [loading, setLoading] = useState(true);
-
-// useEffect(() => {
-//   fetch("https://book-ocean-bd-server.vercel.app/books")
-//     .then((res) => res.json())
-//     .then((data) => {
-//       // console.log(data)
-//       setBooksData(data);
-//       setLoading(false);
-//     });
-// }, []);

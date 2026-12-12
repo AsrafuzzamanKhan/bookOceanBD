@@ -33,6 +33,9 @@ window.addEventListener('vite:preloadError', () => {
 setTimeout(() => sessionStorage.removeItem('boc-reloaded-after-chunk-error'), 10000);
 
 import './index.css'
+import { registerWebMcpTools } from './utils/webmcp';
+// expose read-only shop tools to in-browser AI agents (WebMCP), if supported
+registerWebMcpTools();
 import {
   createBrowserRouter,
   RouterProvider,
@@ -50,6 +53,7 @@ const LazyBook = React.lazy(() => import('./components/Book/Book'));
 const LazyLogin = React.lazy(() => import('./components/Login/Login'));
 const LazySignUp = React.lazy(() => import('./components/SignUp/SignUp'));
 const LazyCheckout = React.lazy(() => import('./components/Dashboard/Checkout/Checkout'));
+const LazyInfoPage = React.lazy(() => import('./components/InfoPage/InfoPage'));
 
 // Dashboard/admin-only pages - a regular customer browsing the store never
 // needs any of this code, so none of it belongs in their initial bundle.
@@ -152,7 +156,12 @@ const router = createBrowserRouter([
       {
         path: '/checkout',
         element: <React.Suspense fallback={<Loading />}><LazyCheckout /></React.Suspense>
-      }
+      },
+      // About / Contact / Terms / Privacy - text in src/content/sitePages.json
+      ...['about', 'contact', 'terms', 'privacy'].map((page) => ({
+        path: `/${page}`,
+        element: <React.Suspense fallback={<Loading />}><LazyInfoPage page={page} /></React.Suspense>
+      })),
     ]
   },
   {

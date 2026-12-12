@@ -2,18 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import navlogo from '../../../assets/logo/navlogo.png';
 import {
-    FaFacebookF, FaInstagram, FaPhoneAlt, FaEnvelope, FaFacebookMessenger,
+    FaFacebookF, FaInstagram, FaPhoneAlt, FaMapMarkerAlt, FaEnvelope, FaFacebookMessenger,
     FaShieldAlt, FaTruck, FaBookOpen, FaBoxOpen,
 } from 'react-icons/fa';
 import { showSuccessToast, showWarningToast } from '../../../utils/toast';
 import Button from '../Button/Button';
 
 const quickLinks = [
-    { to: '/', label: 'Home' },
     { to: '/books', label: 'All Books' },
-    { to: '/search', label: 'Search' },
-    { to: '/login', label: 'Login' },
-    { to: '/signup', label: 'Sign Up' },
+    { to: '/about', label: 'About Us' },
+    { to: '/contact', label: 'Contact' },
+    { to: '/terms', label: 'Terms & Conditions' },
+    { to: '/privacy', label: 'Privacy Policy' },
 ];
 
 const highlights = [
@@ -121,6 +121,10 @@ const Footer = () => {
                     <div>
                         <h3 className='text-white font-semibold mb-4'>Need Help?</h3>
                         <ul className='flex flex-col gap-y-3 text-sm text-white/60'>
+                            <li className='flex items-center gap-2'>
+                                <FaMapMarkerAlt className='text-blue-400 shrink-0' size={13} />
+                                <span>Ullon Bazar, Rampura, Dhaka</span>
+                            </li>
                             <li className='flex items-center gap-2'>
                                 <FaPhoneAlt className='text-blue-400 shrink-0' size={13} />
                                 <a href='tel:+8801568175528' className='hover:text-blue-400 duration-300'>+88 01568175528</a>

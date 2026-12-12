@@ -1,0 +1,154 @@
+{
+  "about": {
+    "path": "/about",
+    "title": "About Book Ocean BD",
+    "metaTitle": "About Us | Book Ocean BD - Original Books in Bangladesh",
+    "description": "Book Ocean BD is an online book shop in Bangladesh selling original print books imported from abroad, with cash on delivery nationwide.",
+    "intro": "Book Ocean BD is an online book shop for readers in Bangladesh who want original print editions, not photocopies.",
+    "sections": [
+      {
+        "heading": "What we sell",
+        "paragraphs": [
+          "Every book we sell is an original print edition imported from abroad - fiction, classics, manga, comics, fantasy, Islamic books, non-fiction, box sets and collectible editions.",
+          "If a book isn't in our catalogue, we can pre-order it for you from Amazon. Send us the title on Messenger and we'll tell you the price and delivery time."
+        ]
+      },
+      {
+        "heading": "How ordering works",
+        "paragraphs": [
+          "Order on bookoceanbd.com and pay cash when your books arrive. We deliver across Bangladesh: usually within 72 hours inside Dhaka and 3-4 days outside Dhaka.",
+          "Every order is checked and confirmed by our team before it is shipped, and you get an email invoice when it is confirmed."
+        ]
+      },
+      {
+        "heading": "Our promise",
+        "paragraphs": [
+          "100% original print books, fair prices with per-book discounts, and a 5-day return if a book arrives damaged or you receive the wrong item."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "path": "/contact",
+    "title": "Contact Book Ocean BD",
+    "metaTitle": "Contact Us | Book Ocean BD",
+    "description": "Contact Book Ocean BD by phone, email or Facebook Messenger for orders, pre-orders, delivery and returns.",
+    "intro": "Questions about an order, a pre-order or a return? We're happy to help.",
+    "sections": [
+      {
+        "heading": "Address",
+        "paragraphs": [
+          "Ullon Bazar, Rampura, Dhaka, Bangladesh"
+        ],
+        "link": "https://www.google.com/maps/search/?api=1&query=Ullon+Bazar+Rampura+Dhaka+Bangladesh"
+      },
+      {
+        "heading": "Phone",
+        "paragraphs": [
+          "+88 01568175528"
+        ],
+        "link": "tel:+8801568175528"
+      },
+      {
+        "heading": "Email",
+        "paragraphs": [
+          "info@bookoceanbd.com"
+        ],
+        "link": "mailto:info@bookoceanbd.com"
+      },
+      {
+        "heading": "Facebook Messenger",
+        "paragraphs": [
+          "m.me/bookoceanbd - the fastest way to ask about pre-orders and book availability."
+        ],
+        "link": "https://m.me/bookoceanbd"
+      },
+      {
+        "heading": "Social media",
+        "paragraphs": [
+          "facebook.com/bookoceanbd",
+          "instagram.com/bookoceanbd"
+        ],
+        "link": "https://www.facebook.com/bookoceanbd/"
+      }
+    ]
+  },
+  "terms": {
+    "path": "/terms",
+    "title": "Terms & Conditions",
+    "metaTitle": "Terms & Conditions | Book Ocean BD",
+    "description": "Terms for ordering from Book Ocean BD: orders, prices, cash on delivery, delivery times, returns and pre-orders.",
+    "intro": "These terms apply to every order placed on bookoceanbd.com. By placing an order you agree to them.",
+    "sections": [
+      {
+        "heading": "Orders",
+        "paragraphs": [
+          "An order is a request to buy. Every order is reviewed by our team and is only confirmed when we approve it and email you an invoice. We may cancel an order if a book is out of stock or the details are incomplete; you will not be charged for a canceled order."
+        ]
+      },
+      {
+        "heading": "Prices and payment",
+        "paragraphs": [
+          "Prices are in Bangladeshi Taka (BDT) and include the discount shown on the book. A delivery charge is added at checkout based on your area and the order's weight. Payment is cash on delivery."
+        ]
+      },
+      {
+        "heading": "Delivery",
+        "paragraphs": [
+          "We deliver across Bangladesh, usually within 72 hours inside Dhaka and 3-4 days outside Dhaka. Delivery times are estimates and can be affected by couriers, holidays and weather."
+        ]
+      },
+      {
+        "heading": "Returns",
+        "paragraphs": [
+          "If a book arrives damaged or you receive the wrong item, contact us within 5 days of delivery and we will arrange a replacement or refund."
+        ]
+      },
+      {
+        "heading": "Pre-orders",
+        "paragraphs": [
+          "Books that are out of stock or not listed can be pre-ordered from abroad. We confirm the price and expected delivery time with you before placing a pre-order."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Questions about these terms: info@bookoceanbd.com or +88 01568175528."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "path": "/privacy",
+    "title": "Privacy Policy",
+    "metaTitle": "Privacy Policy | Book Ocean BD",
+    "description": "How Book Ocean BD collects and uses your information when you browse, create an account and place orders.",
+    "intro": "This policy explains what information Book Ocean BD collects and how it is used.",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "paragraphs": [
+          "When you create an account: your name and email address. When you order: your name, phone number, delivery address and delivery area, so we can deliver your books and contact you about the order."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "paragraphs": [
+          "To process and deliver orders, send order emails (confirmation, invoice, cancellation), answer your questions and keep your account working. We do not sell your personal information."
+        ]
+      },
+      {
+        "heading": "Analytics and advertising",
+        "paragraphs": [
+          "We use Google Analytics, Google AdSense and the Meta (Facebook) Pixel to understand how the site is used and to measure our ads. These services may set cookies in your browser."
+        ]
+      },
+      {
+        "heading": "Your choices",
+        "paragraphs": [
+          "You can ask us to update or delete your account and order information at any time by emailing info@bookoceanbd.com."
+        ]
+      }
+    ]
+  }
+}

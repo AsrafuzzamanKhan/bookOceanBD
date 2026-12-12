@@ -1,4 +1,9 @@
 User-agent: *
+# Content Signals (https://contentsignals.org): search engines and AI
+# assistants may use this site to answer people's questions and link to it;
+# it may not be used to train AI models.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
 Disallow: /dashboard
 Disallow: /checkout
 Sitemap: https://bookoceanbd.com/sitemap.xml

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "bookoceanbd",
+    "title": "Book Ocean BD",
+    "version": "1.0.0"
+  },
+  "description": "Read-only catalogue of Book Ocean BD, an online shop for original print books in Bangladesh: search books, get book details with prices in BDT, list categories and read store policies.",
+  "iconUrl": "https://bookoceanbd.com/book.png",
+  "documentationUrl": "https://bookoceanbd.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://book-ocean-bd-server.vercel.app/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "All tools are read-only. Prices are in Bangladeshi Taka (BDT). Orders are cash on delivery and are placed by the customer on https://bookoceanbd.com.",
+  "tools": ["search_books", "get_book_details", "list_categories", "get_store_info"]
+}

@@ -200,6 +200,10 @@ function withNoIndex(baseHtml) {
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
   { path: "/books", priority: "0.9", changefreq: "daily" },
+  { path: "/about", priority: "0.4", changefreq: "monthly" },
+  { path: "/contact", priority: "0.4", changefreq: "monthly" },
+  { path: "/terms", priority: "0.2", changefreq: "yearly" },
+  { path: "/privacy", priority: "0.2", changefreq: "yearly" },
   // /search, /login and /signup were listed here - they have no content of
   // their own worth ranking, so they're kept out of the sitemap (and marked
   // noindex - see NOINDEX_ROUTES)
@@ -381,6 +385,13 @@ async function main() {
 
   const sitemapPath = path.join(DIST_DIR, "sitemap.xml");
   fs.writeFileSync(sitemapPath, buildSitemap(books));
+
+  // agent-readable files: llms.txt, index.md per page, no-JS page snapshots,
+  // homepage product data, about/contact/terms/privacy pages
+  const agent = require("./agent-files.cjs")({
+    books, baseHtml, DIST_DIR, SITE_URL, withPageMeta, escapeHtml, slugifyName, bookDiscountPrice, withTrailingSlash, jsonLdScript,
+  });
+  console.log(`[generate-og-pages] wrote llms.txt, ${agent.mdCount} Markdown pages, ${agent.featured} featured products on the homepage.`);
   console.log(`[generate-og-pages] wrote sitemap.xml with ${STATIC_ROUTES.length} static + ${new Set(books.map((b) => b.category)).size} category + ${ok} book URLs.`);
 }
 

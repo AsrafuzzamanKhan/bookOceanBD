@@ -2,6 +2,18 @@
   RewriteEngine On
   RewriteBase /
 
+  # Serve Markdown to AI agents that ask for it (Accept: text/markdown but not
+  # text/html, so browsers always get the normal page). Every page the build
+  # generates has an index.md next to its index.html.
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{HTTP:Accept} !text/html [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+  RewriteRule ^(.*/)?$ /$1index.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{HTTP:Accept} !text/html [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+  RewriteRule ^(.+[^/])$ /$1/index.md [L]
+
   # Handle API requests
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -49,5 +61,25 @@
   </FilesMatch>
   <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Markdown and agent files: correct content types
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+
+<IfModule mod_headers.c>
+  # Tell agents (RFC 8288 Link header) where the site summary and the
+  # Markdown version of each page are. The same links are also in each
+  # page's <head>, in case a proxy strips this header.
+  <FilesMatch "\.html$">
+    Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header append Link "<index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header append Vary "Accept"
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    # never let a cache hand the Markdown version to a browser
+    Header set Cache-Control "private, no-store"
+    Header append Vary "Accept"
   </FilesMatch>
 </IfModule>

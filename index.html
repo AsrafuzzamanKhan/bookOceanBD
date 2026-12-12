@@ -22,12 +22,16 @@
               ? "dark"
               : "light";
           var root = document.documentElement;
+          // JavaScript is running: hide the static (no-JS) page snapshot -
+          // React replaces it with the real page a moment later
+          root.classList.add("js");
           if (theme === "dark") root.classList.add("dark");
           root.setAttribute("data-theme", theme);
         } catch (e) {}
       })();
     </script>
 
+    <style>html.js #prerender{display:none}</style>
     <meta name="title" content="Online Book Shop in Bangladesh | Book Ocean BD" />
     <meta name="description" content="Buy original print books online in Bangladesh – fiction, classics, manga, Islamic books and Amazon pre-orders. Cash on delivery across the country. Shop now!" data-rh="true" />
     <title>Online Book Shop in Bangladesh | Book Ocean BD</title>
@@ -146,6 +150,7 @@
             "email": "info@bookoceanbd.com",
             "telephone": "+8801568175528",
             "areaServed": "BD",
+            "address": { "@type": "PostalAddress", "streetAddress": "Ullon Bazar, Rampura", "addressLocality": "Dhaka", "addressCountry": "BD" },
             "sameAs": [
               "https://www.facebook.com/bookoceanbd/",
               "https://www.instagram.com/bookoceanbd/"

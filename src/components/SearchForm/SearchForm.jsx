@@ -54,11 +54,19 @@ const SearchForm = () => {
     return (
         <form
             onSubmit={handleSubmit}
+            action="/search"
+            method="get"
+            role="search"
+            // WebMCP: lets an in-browser AI agent use this form as a tool
+            toolname="search_books_form"
+            tooldescription="Search Book Ocean BD's catalogue of original print books by title or author and open the results page."
             className={`${isAnimating ? 'animate-shake' : 'animate-none'} w-full relative `} >
             <input
                 ref={inputRef}
                 onChange={handleSearchInput}
                 type="text"
+                name="query"
+                toolparamdescription="Book title or author name to search for"
                 placeholder="Search by book name or author..."
                 aria-label="Search books by name or author"
                 className="w-full h-11 rounded-full bg-white/10 focus:bg-white text-white focus:text-gray-900 placeholder:text-white/50 focus:placeholder:text-gray-400 pl-5 pr-12 outline-none ring-1 ring-white/10 focus:ring-2 focus:ring-blue-400 transition-all duration-200"

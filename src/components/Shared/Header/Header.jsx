@@ -83,8 +83,9 @@ const Header = () => {
         <>
             <header ref={headerRef} className="fixed top-0 inset-x-0 z-40 bg-black text-white">
                 {/* main bar */}
-                <div className="container mx-auto px-3 lg:px-0">
-                    <div className="h-16 flex items-center gap-3 lg:gap-8">
+                <div className="container mx-auto px-3 lg:px-4 2xl:px-0">
+                    <div className="h-16 flex items-center gap-3 lg:gap-6">
+                        <div className="flex items-center gap-3 lg:flex-1 min-w-0">
                         <button
                             onClick={() => setMenuOpen(true)}
                             aria-label="Open menu"
@@ -97,12 +98,13 @@ const Header = () => {
                         <Link to="/" className="w-[140px] md:w-[190px] shrink-0" aria-label="Book Ocean BD home">
                             <img src={logoSvg} alt="Book Ocean BD" />
                         </Link>
+                        </div>
 
-                        <div className="hidden lg:block flex-1 max-w-2xl">
+                        <div className="hidden lg:block w-full max-w-xl">
                             <SearchForm />
                         </div>
 
-                        <div className="ml-auto flex items-center gap-0.5 md:gap-1 shrink-0">
+                        <div className="ml-auto lg:ml-0 lg:flex-1 flex items-center justify-end gap-0.5 md:gap-1 shrink-0">
                             {/* account */}
                             <div className="dropdown dropdown-end">
                                 <div tabIndex={0} role="button" aria-label="Account menu" title={user?.email ? (firstName ? `Hello, ${firstName}` : 'Account') : 'Sign in'} className={`${iconBtn} cursor-pointer`}>
@@ -179,7 +181,7 @@ const Header = () => {
 
                 {/* category row (desktop) */}
                 <div className="hidden lg:block border-t border-white/5">
-                    <nav aria-label="Popular categories" className="container mx-auto h-10 flex items-center">
+                    <nav aria-label="Popular categories" className="container mx-auto px-4 2xl:px-0 h-10 flex items-center">
                         <div className="dropdown h-full">
                             <div tabIndex={0} role="button" className="h-full flex items-center gap-2 pr-3 mr-2 text-sm font-medium text-gray-200 cursor-pointer hover:text-white">
                                 <FiGrid /> All categories <FiChevronDown size={14} />
