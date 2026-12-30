@@ -6,7 +6,7 @@ import { FiCheckCircle, FiCopy } from 'react-icons/fi';
 import useAuth from '../../hooks/useAuth';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
 import { normalizeBdPhone, BD_MOBILE } from '../../utils/phone';
-import { isAllowedBookText, savePreorderPass } from '../../utils/preorder';
+import { isAllowedBookText, savePreorderPass, preorderStatusPath } from '../../utils/preorder';
 import {
     card, labelClass, hintClass, inputClass, textareaClass, primaryBtn, secondaryBtn,
     Required, FieldError, ErrorBox, applyServerErrors,
@@ -110,7 +110,7 @@ const PreOrderRequestForm = ({ initialBookText = '', initialAuthor = '', bookId 
                     </p>
                 )}
                 <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-                    <Link to={`/pre-order/status/${sent.number}`} className={primaryBtn}>Check status</Link>
+                    <Link to={preorderStatusPath(sent.number)} className={primaryBtn}>Check status</Link>
                     <button type="button" className={secondaryBtn} onClick={() => { reset({ ...getValues(), bookText: '', author: '', note: '', quantity: 1, format: 'any' }); setSent(null); }}>
                         Request another book
                     </button>

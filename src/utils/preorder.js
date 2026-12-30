@@ -15,6 +15,12 @@ export const PREORDER_STATUS = {
     expired: { label: 'Quote expired', badge: 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200' },
     cancelled: { label: 'Cancelled', badge: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300' },
 };
+// Links to pages that differ per pre-order put the number/id after "?":
+// the live host (Hostinger's CDN) only serves files that exist, so one
+// pre-built page (/pre-order/status/index.html) has to serve every number.
+export const preorderStatusPath = (number) => `/pre-order/status/?n=${encodeURIComponent(number)}`;
+export const adminPreorderPath = (id) => `/dashboard/preorder/?id=${encodeURIComponent(id)}`;
+
 export const statusLabel = (s) => PREORDER_STATUS[s]?.label || s;
 
 export const PAYMENT_STATUS_LABEL = {

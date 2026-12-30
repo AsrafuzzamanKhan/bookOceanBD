@@ -9,7 +9,7 @@ import { FiArrowLeft, FiExternalLink, FiInbox } from 'react-icons/fi';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { showSuccessToast } from '../../../utils/toast';
 import { formatTaka } from '../../../utils/price';
-import { statusLabel, FORMAT_LABEL, formatDate, PAYMENT_STATUS_LABEL } from '../../../utils/preorder';
+import { statusLabel, FORMAT_LABEL, formatDate, PAYMENT_STATUS_LABEL, adminPreorderPath } from '../../../utils/preorder';
 import { card, labelClass, textareaClass, primaryBtn, secondaryBtn, ErrorBox } from '../../PreOrder/formParts';
 import { StatusBadge } from '../../PreOrder/PreOrderStatus';
 
@@ -77,7 +77,7 @@ const Group = ({ g, onDone }) => {
                                         </label>
                                     )}
                                 </td>
-                                <td className="py-1 pr-3 whitespace-nowrap"><Link to={`/dashboard/preorders/${i._id}`} className="inline-flex items-center min-h-[44px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{i.number}</Link></td>
+                                <td className="py-1 pr-3 whitespace-nowrap"><Link to={adminPreorderPath(i._id)} className="inline-flex items-center min-h-[44px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{i.number}</Link></td>
                                 <td className="py-1 pr-3 text-gray-900 dark:text-white">{i.customerName}<span className="block text-xs text-gray-600 dark:text-gray-400">{formatDate(i.createdAt)}{i.format !== 'any' ? ` · ${FORMAT_LABEL[i.format]}` : ''}</span></td>
                                 <td className="py-1 pr-3 tabular-nums text-gray-900 dark:text-white">{i.quantity}</td>
                                 <td className="py-1 pr-3"><StatusBadge status={i.status} />{i.status === 'accepted' && i.paymentStatus !== 'not_required' && <span className="block text-xs text-gray-600 dark:text-gray-400">{PAYMENT_STATUS_LABEL[i.paymentStatus]}</span>}</td>

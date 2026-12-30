@@ -367,7 +367,7 @@ const ManageBooks = () => {
                                         </td>
                                         <td>{row.book?.price}</td>
                                         <td>
-                                            <Link to={`/dashboard/updateBook/${row.book._id}`}>
+                                            <Link to={`/dashboard/updateBook/?id=${row.book._id}`}>
                                                 <button className="btn btn-ghost btn-xs">Edit</button>
                                             </Link>
                                         </td>
@@ -408,7 +408,7 @@ const ManageBooks = () => {
                                 </div>
 
                                 <div className="flex gap-2 mt-3">
-                                    <Link to={`/dashboard/updateBook/${row.book._id}`} className="flex-1">
+                                    <Link to={`/dashboard/updateBook/?id=${row.book._id}`} className="flex-1">
                                         <button className="w-full text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 dark:text-blue-300 transition-colors duration-200">
                                             Edit
                                         </button>

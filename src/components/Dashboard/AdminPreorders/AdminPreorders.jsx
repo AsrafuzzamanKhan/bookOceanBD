@@ -5,7 +5,7 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { FiAlertTriangle, FiBell, FiCopy, FiCreditCard, FiSearch, FiSettings } from 'react-icons/fi';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { formatTaka } from '../../../utils/price';
-import { statusLabel, formatDateTime, AREA_LABEL } from '../../../utils/preorder';
+import { statusLabel, formatDateTime, AREA_LABEL, adminPreorderPath } from '../../../utils/preorder';
 import { StatusBadge } from '../../PreOrder/PreOrderStatus';
 
 const FILTERS = ['requested', 'quoted', 'accepted', 'confirmed', 'ordered', 'arrived', 'out_for_delivery', 'delivered', 'expired', 'declined', 'not_available', 'cancelled'];
@@ -107,7 +107,7 @@ const AdminPreorders = () => {
                             {data.items.map((p) => (
                                 <tr key={p._id} className={`block md:table-row px-4 py-3 md:p-0 ${p.stale ? 'bg-amber-50 dark:bg-amber-950/30' : ''}`}>
                                     <td className="block md:table-cell md:px-4 md:py-3 align-top">
-                                        <Link to={`/dashboard/preorders/${p._id}`} className="inline-flex items-center min-h-[44px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{p.number}</Link>
+                                        <Link to={adminPreorderPath(p._id)} className="inline-flex items-center min-h-[44px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{p.number}</Link>
                                         <div className="text-xs text-gray-600 dark:text-gray-400">{formatDateTime(p.createdAt)}</div>
                                         {p.stale && <div className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-amber-800 dark:text-amber-300"><FiAlertTriangle aria-hidden="true" /> Waiting over 24h</div>}
                                     </td>

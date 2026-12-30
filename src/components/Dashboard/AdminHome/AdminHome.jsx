@@ -681,7 +681,7 @@ const AdminHome = () => {
                                         <ul className="divide-y divide-gray-100 dark:divide-gray-700 max-h-64 overflow-y-auto">
                                             {lowStock.slice(0, 8).map((book) => (
                                                 <li key={book._id}>
-                                                    <Link to={`/dashboard/updateBook/${book._id}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-blue-600">
+                                                    <Link to={`/dashboard/updateBook/?id=${book._id}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-blue-600">
                                                         <span className="text-sm text-gray-800 dark:text-gray-200 truncate capitalize">{book.name}</span>
                                                         <span className={`shrink-0 px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums ${book.quantity === 0
                                                             ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'

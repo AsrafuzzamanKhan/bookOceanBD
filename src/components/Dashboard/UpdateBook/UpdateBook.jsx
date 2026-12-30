@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
@@ -28,7 +28,9 @@ const FIELD_LABELS = {
 
 const UpdateBook = () => {
     const [updateLoading, setupdateLoadin] = useState(false)
-    const { id } = useParams()
+    const params = useParams()
+    const [search] = useSearchParams()
+    const id = params.id || search.get('id') || ''
     const [axiosSecure] = useAxiosSecure()
     // Fetched by id directly (full document, description included) rather
     // than filtered out of the shared all-books list - that list deliberately

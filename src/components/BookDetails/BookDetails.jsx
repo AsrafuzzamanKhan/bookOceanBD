@@ -400,7 +400,7 @@ const BookDetails = () => {
                                 <div className="flex items-center gap-1">
                                     {/* admins only - the server also rejects edits from anyone else */}
                                     {isAdmin && (
-                                        <Link to={`/dashboard/updateBook/${productDetails._id}`} className={smallBtn}>
+                                        <Link to={`/dashboard/updateBook/?id=${productDetails._id}`} className={smallBtn}>
                                             <FiEdit2 size={14} aria-hidden="true" /> Edit
                                         </Link>
                                     )}

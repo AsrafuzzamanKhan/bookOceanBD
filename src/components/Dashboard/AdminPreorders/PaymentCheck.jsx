@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { showSuccessToast } from '../../../utils/toast';
 import { formatTaka } from '../../../utils/price';
-import { formatDateTime, formatDate, PAYMENT_METHOD_LABEL } from '../../../utils/preorder';
+import { formatDateTime, formatDate, PAYMENT_METHOD_LABEL, adminPreorderPath } from '../../../utils/preorder';
 import { labelClass, hintClass, inputClass, textareaClass, primaryBtn, secondaryBtn, Required, FieldError, ErrorBox, applyServerErrors } from '../../PreOrder/formParts';
 
 export const PAYMENT_RECORD_LABEL = {
@@ -21,7 +21,7 @@ export const PAYMENT_RECORD_LABEL = {
 // facts about one submission
 export const PaymentFacts = ({ pay, showLink = false }) => (
     <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-sm">
-        <div><dt className="text-gray-600 dark:text-gray-400">Pre-order</dt><dd className="font-mono font-semibold text-gray-900 dark:text-white">{showLink ? <Link to={`/dashboard/preorders/${pay.preorderId}`} className="inline-flex items-center min-h-[44px] text-blue-700 dark:text-blue-300 hover:underline">{pay.number}</Link> : pay.number}</dd></div>
+        <div><dt className="text-gray-600 dark:text-gray-400">Pre-order</dt><dd className="font-mono font-semibold text-gray-900 dark:text-white">{showLink ? <Link to={adminPreorderPath(pay.preorderId)} className="inline-flex items-center min-h-[44px] text-blue-700 dark:text-blue-300 hover:underline">{pay.number}</Link> : pay.number}</dd></div>
         {pay.customerName !== undefined && <div><dt className="text-gray-600 dark:text-gray-400">Customer</dt><dd className="text-gray-900 dark:text-white break-words">{pay.customerName}</dd></div>}
         <div><dt className="text-gray-600 dark:text-gray-400">Advance asked</dt><dd className="font-semibold tabular-nums text-gray-900 dark:text-white">{formatTaka(pay.expected)}</dd></div>
         {pay.charge > 0 && <div><dt className="text-gray-600 dark:text-gray-400">Cash-out charge</dt><dd className="tabular-nums text-gray-900 dark:text-white">{formatTaka(pay.charge)}</dd></div>}

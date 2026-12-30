@@ -9,7 +9,7 @@ import { FiBookOpen, FiExternalLink } from 'react-icons/fi';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { showSuccessToast, showConfirm } from '../../../utils/toast';
 import { formatTaka } from '../../../utils/price';
-import { formatDate } from '../../../utils/preorder';
+import { formatDate, adminPreorderPath } from '../../../utils/preorder';
 import { card, primaryBtn, secondaryBtn, ErrorBox } from '../../PreOrder/formParts';
 
 const AdminBookDrafts = () => {
@@ -74,7 +74,7 @@ const AdminBookDrafts = () => {
                                     {[d.author, d.cover, d.price ? formatTaka(d.price) : null].filter(Boolean).join(' · ') || 'No details yet'}
                                 </p>
                                 <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
-                                    From <Link to={`/dashboard/preorders/${d.source?.preorderId}`} className="inline-flex items-center min-h-[24px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{d.source?.number}</Link>
+                                    From <Link to={adminPreorderPath(d.source?.preorderId)} className="inline-flex items-center min-h-[24px] font-mono font-semibold text-blue-700 dark:text-blue-300 hover:underline">{d.source?.number}</Link>
                                     {' · '}{formatDate(d.status === 'published' ? d.publishedAt : d.createdAt)}
                                     {d.amazonUrl && <> · <a href={d.amazonUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 min-h-[24px] font-semibold text-blue-700 dark:text-blue-300 hover:underline">Amazon <FiExternalLink aria-hidden="true" /></a></>}
                                 </p>

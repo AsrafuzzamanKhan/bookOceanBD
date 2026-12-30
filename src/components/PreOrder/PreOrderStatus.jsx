@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet-async';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { FiAlertTriangle, FiArrowRight, FiCheckCircle, FiInfo, FiPhone } from 'react-icons/fi';
@@ -12,7 +12,7 @@ import { formatTaka } from '../../utils/price';
 import { normalizeBdPhone, BD_MOBILE } from '../../utils/phone';
 import {
     PREORDER_STATUS, statusLabel, FORMAT_LABEL, AREA_LABEL, formatDate, formatDateTime, nextStepText,
-    getPreorderPass, savePreorderPass,
+    getPreorderPass, savePreorderPass, preorderStatusPath,
 } from '../../utils/preorder';
 import PreOrderRules from './PreOrderRules';
 import PreOrderTimeline from './PreOrderTimeline';
@@ -279,7 +279,9 @@ CancelBox.propTypes = { p: PropTypes.object.isRequired, request: PropTypes.func.
 
 // ---------- the page ----------
 const PreOrderStatus = () => {
-    const { number: rawNumber } = useParams();
+    const { number: fromPath } = useParams();
+    const [search] = useSearchParams();
+    const rawNumber = fromPath || search.get('n') || '';
     const number = (rawNumber || '').toUpperCase();
     const validNumber = NUMBER_RE.test(number);
     const { user, loading } = useAuth();
@@ -309,7 +311,7 @@ const PreOrderStatus = () => {
 
     const onFound = (found) => {
         setPassVersion((v) => v + 1);
-        if (found !== number) navigate(`/pre-order/status/${found}`);
+        if (found !== number) navigate(preorderStatusPath(found));
     };
     const onDone = (what) => {
         if (what === 'accepted') setFlash('Thank you. Your quote is accepted.');

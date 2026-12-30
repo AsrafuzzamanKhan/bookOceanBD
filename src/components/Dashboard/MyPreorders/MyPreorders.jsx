@@ -5,7 +5,7 @@ import { FiChevronRight } from 'react-icons/fi';
 import useAuth from '../../../hooks/useAuth';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { formatTaka } from '../../../utils/price';
-import { formatDate } from '../../../utils/preorder';
+import { formatDate, preorderStatusPath } from '../../../utils/preorder';
 import { StatusBadge } from '../../PreOrder/PreOrderStatus';
 
 // Logged-in customer's pre-orders. Each one opens the status page, which
@@ -49,7 +49,7 @@ const MyPreorders = () => {
                     {data.map((p) => (
                         <li key={p.number}>
                             <Link
-                                to={`/pre-order/status/${p.number}`}
+                                to={preorderStatusPath(p.number)}
                                 className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
                             >
                                 <div className="min-w-0 flex-1">

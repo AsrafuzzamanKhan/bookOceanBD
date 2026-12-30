@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm, useWatch } from 'react-hook-form';
 import { FiArrowLeft, FiExternalLink, FiLock } from 'react-icons/fi';
@@ -372,7 +372,9 @@ Notes.propTypes = { p: PropTypes.object.isRequired, onSaved: PropTypes.func.isRe
 
 // ---------- page ----------
 const AdminPreorderDetail = () => {
-    const { id } = useParams();
+    const params = useParams();
+    const [search] = useSearchParams();
+    const id = params.id || search.get('id') || '';
     const [axiosSecure] = useAxiosSecure();
     const queryClient = useQueryClient();
     const { data: p, isPending, isError, error, refetch } = useQuery({

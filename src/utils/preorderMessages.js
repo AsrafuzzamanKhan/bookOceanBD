@@ -34,7 +34,7 @@ export const buildMessage = (type, p, settings = {}) => {
     const name = p.customer?.name || '';
     const book = p.request?.bookRef?.name || p.request?.bookText || '';
     const no = p.number;
-    const link = `${SITE}/pre-order/status/${no}`;
+    const link = `${SITE}/pre-order/status/?n=${no}`; // reload-safe on Hostinger, see utils/preorder.js
     const q = p.accepted || (p.quote ? { ...p.quote.amounts, arrivalFrom: p.quote.arrivalFrom, arrivalTo: p.quote.arrivalTo } : null);
     const from = p.delay?.arrivalFrom || q?.arrivalFrom;
     const to = p.delay?.arrivalTo || q?.arrivalTo;

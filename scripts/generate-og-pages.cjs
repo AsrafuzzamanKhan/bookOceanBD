@@ -253,6 +253,19 @@ const SHELL_ROUTES = [
   "/dashboard/userhome",
   "/dashboard/orderHistory",
   "/dashboard/myProfile",
+  "/dashboard/updateBook", // the book comes after "?": /dashboard/updateBook/?id=...
+  // pre-orders (pages that differ per pre-order take the number/id after
+  // "?", e.g. /pre-order/status/?n=PO-ABC, so one shell serves them all)
+  "/pre-order",
+  "/pre-order/status",
+  "/dashboard/myPreorders",
+  "/dashboard/preorders",
+  "/dashboard/preorder",
+  "/dashboard/preorderSettings",
+  "/dashboard/preorderPayments",
+  "/dashboard/preorderGroups",
+  "/dashboard/backInStock",
+  "/dashboard/bookDrafts",
 ];
 
 const NOINDEX_PREFIXES = ["/search", "/login", "/signup", "/checkout", "/dashboard"];

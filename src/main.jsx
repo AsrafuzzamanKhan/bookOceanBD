@@ -210,6 +210,12 @@ const router = createBrowserRouter([
         element: <React.Suspense fallback={<DashboardLoading />}> <AdminRoute><LazyManageBooks></LazyManageBooks></AdminRoute></React.Suspense>
       },
       {
+        // reload-safe address: /dashboard/updateBook/?id=... (Hostinger only
+        // serves files that exist, so one pre-built page serves every book)
+        path: 'updateBook',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyUpdateBook></LazyUpdateBook></AdminRoute></React.Suspense>
+      },
+      {
         path: 'updateBook/:id',
         element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyUpdateBook></LazyUpdateBook></AdminRoute></React.Suspense>
       },
@@ -242,6 +248,11 @@ const router = createBrowserRouter([
       {
         path: 'preorders',
         element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorders /></AdminRoute></React.Suspense>
+      },
+      {
+        // reload-safe address: /dashboard/preorder/?id=... (see utils/preorder.js)
+        path: 'preorder',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorderDetail /></AdminRoute></React.Suspense>
       },
       {
         path: 'preorders/:id',
