@@ -1,35 +1,30 @@
-import { useEffect, useState } from "react";
-import FadeIn from "../../../Animation/FadeIn";
+import { FiGlobe, FiRotateCcw, FiShield, FiTruck } from "react-icons/fi";
 
-const Services = () => {
-    const [services, setServices] = useState([])
-    useEffect(() => {
-        fetch('services.json')
-            .then(res => res.json())
-            .then(data => {
-                setServices(data);
-            })
-    }, [])
+// Slim trust bar under the hero: four short promises in one row (2x2 on
+// phones), one icon style. Same facts as the FAQ further down the page.
+const ITEMS = [
+    { icon: FiShield, title: 'Original books', text: 'Imported print editions' },
+    { icon: FiTruck, title: 'Cash on delivery', text: 'Available across Bangladesh' },
+    { icon: FiGlobe, title: 'Pre-order from Amazon', text: "We'll check price and availability" },
+    { icon: FiRotateCcw, title: '5-day returns', text: 'For wrong or faulty items' },
+];
 
-    return (
-        <div className="bg-white dark:bg-gray-900 py-12">
-            <div className="container mx-auto px-4 lg:px-0">
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                    {services.map((service, i) =>
-                        <FadeIn delay={0.08 * i} direction='up' key={service.id} >
-                            <div className="flex flex-col items-center text-center gap-2 h-full px-4 py-6 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
-                                <div className="w-14 h-14 flex items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30">
-                                    <img className="w-7 h-7 object-contain" src={service.image} alt="" loading="lazy" />
-                                </div>
-                                <h2 className="text-sm font-semibold text-gray-900 dark:text-white mt-1">{service.heading}</h2>
-                                <p className="text-xs leading-5 text-gray-500 dark:text-gray-400">{service.subHeading}</p>
-                            </div>
-                        </FadeIn>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-};
+const Services = () => (
+    <section aria-label="Why shop with us" className="bg-white dark:bg-gray-900 border-y border-gray-200 dark:border-gray-800">
+        <ul className="container mx-auto px-4 2xl:px-0 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-4 py-4 md:py-5">
+            {ITEMS.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-center gap-3 min-w-0">
+                    <span className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300" aria-hidden="true">
+                        <Icon size={18} />
+                    </span>
+                    <div className="min-w-0">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-white leading-snug">{title}</p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 leading-snug">{text}</p>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    </section>
+);
 
 export default Services;

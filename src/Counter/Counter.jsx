@@ -1,55 +1,55 @@
-import ScrollTrigger from "react-scroll-trigger";
-import useBookData from "../hooks/useBookData"
-import CountUp from 'react-countup';
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
+import useBookData from "../hooks/useBookData"
+import useCategories from "../hooks/useCategories";
+import { cleanField } from "../utils/bookFields";
 
+// "Explore Our Full Collection" band. The real totals are shown straight
+// away as plain text (no count-up animation that showed 0 until it ran,
+// or nothing at all if it never did). Number size steps down with the box
+// width so "2,026+" always fits inside its box with padding.
 const Counter = () => {
-    const [booksData, ,] = useBookData()
-    const [counterOnScroll, setCounterOnScroll] = useState(false)
-    // Extract unique category types
-    const uniqueCategories = [...new Set(booksData.map(item => item.category))];
-    const uniqueAuthors = [...new Set(booksData.map(item => item.author))];
+    const [booksData] = useBookData()
+    const { categories } = useCategories()
+    // authors counted once each, ignoring case/spacing and missing values
+    const authorCount = new Set(
+        booksData.map((b) => cleanField(b.author).toLowerCase().replace(/\s+/g, ' ')).filter(Boolean)
+    ).size;
 
     const stats = [
-        { label: 'Categories', value: uniqueCategories.length },
-        { label: 'Authors', value: uniqueAuthors.length },
+        { label: 'Categories', value: categories.length },
+        { label: 'Authors', value: authorCount },
         { label: 'Books', value: booksData.length },
     ];
 
     return (
-        <section className="container mx-auto pb-10 px-4 lg:px-0">
-            <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-blue-500 text-white overflow-hidden">
-                <div className="flex flex-col md:flex-row items-center gap-6 md:gap-4 px-6 py-8 md:py-10">
-                    <div className="flex-1 text-center md:text-left">
+        <section className="container mx-auto px-4 2xl:px-0 py-8">
+            <div className="rounded-2xl bg-blue-700 dark:bg-blue-800 text-white overflow-hidden">
+                <div className="grid lg:grid-cols-2 items-center gap-6 lg:gap-8 px-5 py-8 md:px-8 md:py-10">
+                    <div className="text-center lg:text-left">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight">
                             Explore Our Full Collection
                         </h2>
-                        <p className="text-blue-100 mt-2 mb-4 text-sm md:text-base">
+                        <p className="text-blue-50 mt-2 mb-5 text-sm md:text-base">
                             Thousands of original, verified titles across every genre.
                         </p>
                         <Link
                             to='/books'
-                            className="inline-flex justify-center items-center gap-2 text-sm font-semibold bg-white text-blue-600 hover:bg-blue-50 rounded-full px-5 py-2.5 duration-200"
+                            className="inline-flex justify-center items-center gap-2 h-11 px-5 text-sm font-semibold bg-white text-blue-800 hover:bg-blue-50 rounded-lg duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
-                            View All Books <FiArrowRight size={16} />
+                            View All Books <FiArrowRight size={16} aria-hidden="true" />
                         </Link>
                     </div>
-                    <div className="flex-1 w-full">
-                        <ScrollTrigger onEnter={() => setCounterOnScroll(true)} onExit={() => setCounterOnScroll(false)}>
-                            <div className="grid grid-cols-3 gap-3 md:gap-4">
-                                {stats.map(({ label, value }) => (
-                                    <div key={label} className="flex flex-col items-center justify-center gap-1 bg-white/10 backdrop-blur-sm rounded-xl py-5 md:py-7">
-                                        <p className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                                            {counterOnScroll && <CountUp start={0} end={value} duration={2.75}></CountUp>}+
-                                        </p>
-                                        <p className="text-xs md:text-sm font-medium text-blue-100">{label}</p>
-                                    </div>
-                                ))}
+                    <dl className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4">
+                        {stats.map(({ label, value }) => (
+                            <div key={label} className="min-w-0 flex flex-col items-center justify-center gap-1 rounded-xl bg-white/10 px-2 py-4 sm:py-6">
+                                <dt className="order-2 text-xs sm:text-sm font-medium text-blue-50">{label}</dt>
+                                <dd className="order-1 text-xl sm:text-3xl lg:text-[1.75rem] xl:text-4xl font-bold tabular-nums leading-none whitespace-nowrap">
+                                    {value ? `${value.toLocaleString('en-US')}+` : '—'}
+                                </dd>
                             </div>
-                        </ScrollTrigger>
-                    </div>
+                        ))}
+                    </dl>
                 </div>
             </div>
         </section>

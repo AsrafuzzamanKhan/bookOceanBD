@@ -49,7 +49,7 @@ const NotificationBell = () => {
         <div className="dropdown dropdown-bottom dropdown-end">
             <label
                 tabIndex={0}
-                className="relative flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full cursor-pointer hover:bg-white/10 transition-colors"
+                className="relative flex items-center justify-center w-11 h-11 rounded-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 hover:bg-white/10 transition-colors"
             >
                 <FiBell className="text-lg md:text-xl" />
                 {unreadCount > 0 && (

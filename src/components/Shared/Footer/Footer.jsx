@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import navlogo from '../../../assets/logo/navlogo.png';
 import {
     FaFacebookF, FaInstagram, FaPhoneAlt, FaMapMarkerAlt, FaEnvelope, FaFacebookMessenger,
@@ -10,6 +11,7 @@ import Button from '../Button/Button';
 
 const quickLinks = [
     { to: '/books', label: 'All Books' },
+    { to: '/pre-order', label: 'Pre-order a Book' },
     { to: '/about', label: 'About Us' },
     { to: '/contact', label: 'Contact' },
     { to: '/terms', label: 'Terms & Conditions' },
@@ -28,9 +30,34 @@ const socialLinks = [
     { href: 'https://www.instagram.com/bookoceanbd/', icon: FaInstagram, label: 'Instagram' },
 ];
 
-const Footer = () => {
+// small footer for checkout: just the policy links and copyright, no
+// newsletter or link columns competing with the order form
+const SIMPLE_LINKS = [
+    { to: '/terms', label: 'Terms' },
+    { to: '/privacy', label: 'Privacy' },
+    { to: '/contact', label: 'Contact' },
+];
+
+const Footer = ({ simple = false }) => {
     const currentYear = new Date().getFullYear();
     const [newsletterEmail, setNewsletterEmail] = useState('');
+
+    if (simple) {
+        return (
+            <footer className='border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900'>
+                <div className='max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-600 dark:text-gray-400'>
+                    <nav aria-label='Legal' className='flex items-center -mx-3'>
+                        {SIMPLE_LINKS.map(({ to, label }) => (
+                            <Link key={to} to={to} className='inline-flex items-center h-11 px-3 rounded-lg hover:text-gray-900 dark:hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600'>
+                                {label}
+                            </Link>
+                        ))}
+                    </nav>
+                    <p>&copy; {currentYear} Book Ocean BD</p>
+                </div>
+            </footer>
+        );
+    }
 
     // NOTE: nothing collects/stores these emails yet - this just confirms
     // intent client-side. Wire up a real backend endpoint before relying on
@@ -72,7 +99,7 @@ const Footer = () => {
                 <div className='grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 pb-14 border-t border-white/10 pt-14'>
                     {/* brand */}
                     <div className='col-span-2 md:col-span-1'>
-                        <img src={navlogo} alt='Book Ocean BD' className='w-40 mb-4' />
+                        <img src={navlogo} alt='Book Ocean BD' className='w-40 mb-4' loading='lazy' />
                         <p className='text-sm text-white/60 leading-relaxed mb-4'>
                             {"Bangladesh's"} trusted source for authentic, original print books - delivered to your doorstep nationwide.
                         </p>
@@ -150,6 +177,10 @@ const Footer = () => {
             </div>
         </footer>
     );
+};
+
+Footer.propTypes = {
+    simple: PropTypes.bool,
 };
 
 export default Footer;

@@ -4,7 +4,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { showSuccessToast, showErrorToast } from "../../../utils/toast";
 import { Helmet } from 'react-helmet-async';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { resizeImageFile, uploadToCloudinary } from '../../../utils/image';
 
 // full cover image cap - plenty of resolution for a zoomed-in product view,
@@ -43,8 +44,28 @@ const AddBooks = () => {
     // field here) is empty or, for the "Pick one" selects, never touched -
     // with zero feedback, which reads exactly like "nothing happened, no
     // success toast" even though the book was never sent to the server.
-    const { register, reset, handleSubmit, formState: { errors } } = useForm();
+    const { register, reset, handleSubmit, setValue, getValues, formState: { errors } } = useForm();
     const queryClient = useQueryClient()
+
+    // "Finish and publish" from a pre-order: ?draft=<id> fills in what the
+    // draft already knows. The draft itself is never shown in the shop.
+    const [searchParams, setSearchParams] = useSearchParams()
+    const draftId = searchParams.get('draft')
+    const [draft, setDraft] = useState(null)
+    useEffect(() => {
+        if (!draftId) { setDraft(null); return; }
+        let cancelled = false
+        axiosSecure.get(`/admin/book-drafts/${draftId}`).then(({ data }) => {
+            if (cancelled || !data) return
+            setDraft(data)
+            const fill = (field, value) => { if (value && !getValues(field)) setValue(field, value) }
+            fill('name', data.name)
+            fill('author', data.author)
+            fill('cover', data.cover)
+            fill('price', data.price ? String(data.price) : '')
+        }).catch(() => setDraft(null))
+        return () => { cancelled = true }
+    }, [draftId, axiosSecure, getValues, setValue])
 
     const onSubmit = async data => {
         console.log('add book data', data);
@@ -80,6 +101,13 @@ const AddBooks = () => {
                 // (['booksData']) wouldn't otherwise pick up a just-added
                 // book until that cache expired on its own
                 queryClient.invalidateQueries({ queryKey: ['booksData'] })
+                if (draft?.status === 'draft') {
+                    try {
+                        await axiosSecure.post(`/admin/book-drafts/${draft._id}/published`, { bookId: res.data.insertedId })
+                    } catch { /* the book is saved; the draft can be removed from the drafts page */ }
+                    setDraft(null)
+                    setSearchParams({}, { replace: true })
+                }
                 reset()
                 setAddLoading(false)
                 showSuccessToast('Book is added successfully!!!')
@@ -101,6 +129,15 @@ const AddBooks = () => {
                 </div>
                 <div className='w-full flex items-center justify-center dark:text-white text-black'>
                     <div className=" w-full lg:w-1/2 border p-4 shadow-2xl rounded-[8px] dark:text-white dark:border-0">
+                        {draft && (
+                            <div role="status" className="mb-4 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
+                                {draft.status === 'draft' ? (
+                                    <>Filling in from the draft for pre-order <strong className="font-mono">{draft.source?.number}</strong>. Check every field and add the cover photo, stock and details before saving.{draft.amazonUrl && <> <a href={draft.amazonUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-blue-700 dark:text-blue-300 underline">Amazon page</a></>} <Link to="/dashboard/bookDrafts" className="font-semibold text-blue-700 dark:text-blue-300 underline">All drafts</Link></>
+                                ) : (
+                                    <>This draft was already published.</>
+                                )}
+                            </div>
+                        )}
                         <form onSubmit={handleSubmit(onSubmit)} >
                             {/* name  */}
                             <div className="form-control w-full">

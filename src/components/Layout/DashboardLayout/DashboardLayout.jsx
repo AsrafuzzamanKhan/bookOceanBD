@@ -8,8 +8,8 @@ import { showSuccessToast, showErrorToast } from "../../../utils/toast";
 import NotificationBell from "../../Shared/NotificationBell/NotificationBell";
 import ThemeToggle from "../../Shared/ThemeToggle/ThemeToggle";
 import {
-    FiBookOpen, FiChevronDown, FiClock, FiExternalLink, FiFileText, FiGrid, FiImage, FiLayers,
-    FiLogOut, FiMenu, FiPlusSquare, FiShoppingBag, FiUser, FiUsers, FiX,
+    FiBell, FiBookOpen, FiChevronDown, FiCopy, FiEdit3, FiClock, FiCreditCard, FiExternalLink, FiFileText, FiGrid, FiImage, FiLayers,
+    FiLogOut, FiMenu, FiPackage, FiPlusSquare, FiSettings, FiShoppingBag, FiUser, FiUsers, FiX,
 } from "react-icons/fi";
 import logoSvg from '../../../assets/logo/navlogo.png'
 
@@ -20,6 +20,10 @@ const ADMIN_MENU = [
         items: [
             { to: '/dashboard/adminhome', label: 'Dashboard', icon: FiGrid },
             { to: '/dashboard/allOrders', label: 'All Orders', icon: FiShoppingBag, badge: 'pending' },
+            { to: '/dashboard/preorders', label: 'Pre-orders', icon: FiPackage },
+            { to: '/dashboard/preorderGroups', label: 'Pre-orders by book', icon: FiCopy },
+            { to: '/dashboard/preorderPayments', label: 'Payments to check', icon: FiCreditCard },
+            { to: '/dashboard/preorderSettings', label: 'Pre-order settings', icon: FiSettings },
         ],
     },
     {
@@ -27,6 +31,8 @@ const ADMIN_MENU = [
         items: [
             { to: '/dashboard/addBook', label: 'Add Book', icon: FiPlusSquare },
             { to: '/dashboard/manageBooks', label: 'Manage Books', icon: FiBookOpen },
+            { to: '/dashboard/bookDrafts', label: 'Book drafts', icon: FiEdit3 },
+            { to: '/dashboard/backInStock', label: 'Back in stock', icon: FiBell },
             { to: '/dashboard/addBanner', label: 'Add Banner', icon: FiImage },
             { to: '/dashboard/manageBanner', label: 'Manage Banners', icon: FiLayers },
         ],
@@ -48,6 +54,7 @@ const CUSTOMER_MENU = [
         items: [
             { to: '/dashboard/myProfile', label: 'My Profile', icon: FiUser },
             { to: '/dashboard/orderHistory', label: 'Order History', icon: FiFileText },
+            { to: '/dashboard/myPreorders', label: 'My pre-orders', icon: FiPackage },
         ],
     },
 ];
@@ -100,8 +107,8 @@ const DashboardLayout = () => {
                     dashboard page's top padding is built around it */}
                 <header className="w-full navbar bg-black text-white min-h-[64px] py-2 lg:py-3 px-3 md:px-5 fixed xl:fixed top-0 z-40 lg:relative lg:mb-[30px] border-b border-white/10 gap-2">
                     <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
-                        <label htmlFor="my-drawer-3" aria-label="Open menu" className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 cursor-pointer shrink-0">
-                            <FiMenu size={20} />
+                        <label htmlFor="my-drawer-3" className="w-11 h-11 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 cursor-pointer shrink-0">
+                            <FiMenu size={20} aria-hidden="true" /><span className="sr-only">Open menu</span>
                         </label>
                         <Link to={isAdmin ? '/dashboard/adminhome' : '/'} className="w-[140px] md:w-[180px] shrink-0">
                             <img src={logoSvg} alt="Book Ocean BD" />
@@ -169,7 +176,7 @@ const DashboardLayout = () => {
 
             {/* sidebar */}
             <div className="drawer-side z-50">
-                <label htmlFor="my-drawer-3" aria-label="Close menu" className="drawer-overlay"></label>
+                <label htmlFor="my-drawer-3" className="drawer-overlay"><span className="sr-only">Close menu</span></label>
                 <aside className="w-72 min-h-full bg-gray-950 text-white flex flex-col border-r border-white/10">
                     <div className="flex items-center justify-between px-5 h-16 border-b border-white/10">
                         <Link to="/" onClick={closeDrawer} className="w-[150px]"><img src={logoSvg} alt="Book Ocean BD" /></Link>

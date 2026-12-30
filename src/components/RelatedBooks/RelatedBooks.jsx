@@ -1,45 +1,58 @@
+import { useMemo } from "react";
+import PropTypes from "prop-types";
 import useBookData from "../../hooks/useBookData";
 import BookSlider from "../BookSlider/BookSlider";
-// import AdSense from 'react-adsense';
-// ads are switched off below - uncomment this together with them
-// import GoogleAds from "../GoogleAds/GoogleAds";
+import { categoryPath, normalizeCategory } from "../../utils/category";
+import { cleanField, isBuyable } from "../../utils/bookFields";
 
-const RelatedBooks = ({ categoryTitle }) => {
+const MAX = 10;
+const authorKey = (value) => cleanField(value).toLowerCase().replace(/\s+/g, ' ');
+
+// Books related to the one on the page: same author first, then same
+// category; books you can order now ahead of out-of-stock ones; never the
+// book itself; at most 10. Swipe or use the arrows - it doesn't auto-scroll.
+const RelatedBooks = ({ book }) => {
     const [booksData] = useBookData()
 
-    // get product by category title
-    // Use the filter method to get products of the selected category, with
-    // in-stock books sorted first so a customer isn't shown a row of "Out
-    // of Stock" covers before ones they could actually buy (stable sort -
-    // relative order within each group is otherwise untouched)
-    const filteredProducts = booksData
-        .filter(item => item.category === categoryTitle)
-        .sort((a, b) => (a.available === 'true' ? 0 : 1) - (b.available === 'true' ? 0 : 1));
+    const related = useMemo(() => {
+        if (!book) return [];
+        const author = authorKey(book.author);
+        const category = normalizeCategory(book.category);
+        return booksData
+            .filter((b) => b._id !== book._id)
+            .map((b) => ({
+                b,
+                sameAuthor: !!author && authorKey(b.author) === author,
+                sameCategory: !!category && normalizeCategory(b.category) === category,
+            }))
+            .filter(({ sameAuthor, sameCategory }) => sameAuthor || sameCategory)
+            // stable sort: in stock first, then same author before same category
+            .sort((x, y) =>
+                (Number(isBuyable(y.b)) - Number(isBuyable(x.b)))
+                || (Number(y.sameAuthor) - Number(x.sameAuthor)))
+            .slice(0, MAX)
+            .map(({ b }) => b);
+    }, [booksData, book]);
 
-    const sliceData = filteredProducts.slice(0, 20)
+    if (!related.length) return null;
+    const category = cleanField(book?.category);
 
     return (
-        <section className="px-4 lg:px-0 mt-12">
-            <div className="pb-10">
-                <h2 className=" text-xl md:text-2xl mb-6 tracking-wide text-center lg:text-start dark:text-white font-semibold">Related Books</h2>
-                <BookSlider data={sliceData}></BookSlider>
-            </div>
-            {/* <AdSense.Google
-                client='ca-pub-6281834095701895'
-                slot="3004054082"
-                style={{ display: 'block' }}
-                format='auto'
-                responsive='true'
-                layoutKey='-gw-1+2a-9x+5c'
-            /> */}
-            {/* 
-            <div className="flex gap-4 px-4 ">
-                <GoogleAds dataAdSlot='4781902122' />
-                <GoogleAds dataAdSlot='8872657546' />
-            </div> */}
-
-        </section>
+        <BookSlider
+            title="Related books"
+            data={related}
+            viewAllTo={category ? categoryPath(category) : '/books'}
+            viewAllLabel={category ? 'View all' : 'All books'}
+        />
     );
+};
+
+RelatedBooks.propTypes = {
+    book: PropTypes.shape({
+        _id: PropTypes.string,
+        author: PropTypes.string,
+        category: PropTypes.string,
+    }),
 };
 
 export default RelatedBooks;

@@ -16,10 +16,10 @@ const CategoryNav = ({ sticky = false }) => {
     const { categories, total, loading } = useCategories();
 
     return (
-        <aside className={`hidden lg:block w-[230px] shrink-0 ${sticky ? 'lg:sticky lg:self-start' : ''}`} style={sticky ? { top: 'calc(var(--header-h, 8rem) + 1rem)' } : undefined}>
+        <aside className={`hidden lg:block w-[230px] shrink-0 ${sticky ? 'lg:sticky lg:self-start' : ''}`} style={sticky ? { top: 'calc(var(--header-h-now, var(--header-h, 8rem)) + 1rem)' } : undefined}>
             <nav
                 aria-label="Book categories"
-                className={`flex flex-col rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${sticky ? 'max-h-[calc(100vh-var(--header-h,8rem)-2rem)]' : 'h-[450px]'}`}
+                className={`flex flex-col rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 ${sticky ? 'max-h-[calc(100vh-var(--header-h-now,8rem)-2rem)]' : 'h-[450px]'}`}
             >
                 <div className="px-4 pt-4 pb-3 border-b border-gray-100 dark:border-gray-700">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">Categories</p>

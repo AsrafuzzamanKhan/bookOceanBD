@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { EmailAuthProvider, GoogleAuthProvider, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, reauthenticateWithCredential, signInWithEmailAndPassword, signInWithPopup, signOut, updatePassword, updateProfile } from "firebase/auth";
 import { app } from "../../firebase/firebase.config";
 import axios from "axios";
+import { API_BASE } from "../../utils/api";
 
 export const AuthContext = createContext(null)
 
@@ -72,7 +73,9 @@ const AuthProvider = ({ children }) => {
                 // (which signs whatever it receives) keeps working until the
                 // new server is deployed. Safe to remove after that.
                 currentUser.getIdToken()
-                    .then(idToken => axios.post('https://book-ocean-bd-server.vercel.app/jwt', { idToken, email: currentUser.email }))
+                    // same server as every other API call (API_BASE), or the token
+                    // would be signed by one server and checked by another
+                    .then(idToken => axios.post(`${API_BASE}/jwt`, { idToken, email: currentUser.email }))
                     .then(data => {
                         localStorage.setItem('access-token', data.data.token)
                         setLoading(false)

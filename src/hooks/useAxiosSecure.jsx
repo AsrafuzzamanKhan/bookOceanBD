@@ -1,11 +1,12 @@
 import axios from 'axios';
 import useAuth from './useAuth';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE } from '../utils/api';
 
 
 
 const axiosSecure = axios.create({
-    baseURL: 'https://book-ocean-bd-server.vercel.app',
+    baseURL: API_BASE,
 });
 
 const useAxiosSecure = () => {

@@ -237,13 +237,33 @@ body {
    are only used for the first paint before that runs. Use .pt-header on a
    page's outer element instead of guessing a padding-top. */
 :root {
-  --header-h: 120px; /* phones/tablets: main bar + search row */
+  --header-h: 199px; /* phones/tablets: sale bar + main bar + search row + shop strip */
 }
 @media (min-width: 1024px) {
   :root {
-    --header-h: 105px; /* desktop: main bar + category row */
+    --header-h: 153px; /* desktop: sale bar + main bar + shop strip */
   }
 }
 .pt-header {
   padding-top: calc(var(--header-h) + 1rem);
+}
+/* when the browser scrolls something into view (focus after sending a
+   form, #anchor links, scrollIntoView), keep it below the fixed header */
+html {
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+}
+
+/* horizontal book rows: swipe/arrow-scrolled, so hide the scrollbar itself */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* viewport-fit=cover (index.html) lets bottom bars use the iPhone safe
+   area; keep page content clear of the notch in landscape */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }

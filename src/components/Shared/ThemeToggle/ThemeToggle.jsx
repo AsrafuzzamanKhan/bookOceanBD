@@ -20,7 +20,7 @@ const ThemeToggle = () => {
         <div className="dropdown dropdown-bottom dropdown-end">
             <div
                 tabIndex={0}
-                className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full cursor-pointer hover:bg-white/10 transition-colors"
+                className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400 hover:bg-white/10 transition-colors"
                 role="button"
                 aria-label="Change theme"
             >
@@ -33,7 +33,7 @@ const ThemeToggle = () => {
                         <button
                             type="button"
                             onClick={() => setTheme(value)}
-                            className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 duration-150"
+                            className="w-full min-h-[44px] flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 duration-150"
                         >
                             <Icon size={16} className="shrink-0" />
                             <span className="flex-1 text-left">{label}</span>

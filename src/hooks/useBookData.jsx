@@ -4,7 +4,9 @@ import { cachedQueryOptions, writeCache } from "../utils/localCache";
 // The whole public book list. Returning visitors get it instantly from
 // localStorage (see utils/localCache.js); it's refreshed in the background
 // once it's older than the app-wide staleTime (5 minutes, main.jsx).
-const useBookData = () => {
+// enabled: false waits to fetch until it turns true (the header search box
+// loads the list only once someone clicks into it).
+const useBookData = ({ enabled = true } = {}) => {
   const { data: booksData = [], isLoading: loading, refetch } = useQuery({
     queryKey: ['booksData'],
     queryFn: async () => {
@@ -15,6 +17,7 @@ const useBookData = () => {
       return data
     },
     ...cachedQueryOptions('booksData'),
+    enabled,
   })
 
   return [booksData, loading, refetch];

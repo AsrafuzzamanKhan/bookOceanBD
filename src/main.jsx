@@ -54,6 +54,8 @@ const LazyLogin = React.lazy(() => import('./components/Login/Login'));
 const LazySignUp = React.lazy(() => import('./components/SignUp/SignUp'));
 const LazyCheckout = React.lazy(() => import('./components/Dashboard/Checkout/Checkout'));
 const LazyInfoPage = React.lazy(() => import('./components/InfoPage/InfoPage'));
+const LazyPreOrderPage = React.lazy(() => import('./components/PreOrder/PreOrderPage'));
+const LazyPreOrderStatus = React.lazy(() => import('./components/PreOrder/PreOrderStatus'));
 
 // Dashboard/admin-only pages - a regular customer browsing the store never
 // needs any of this code, so none of it belongs in their initial bundle.
@@ -73,6 +75,14 @@ const LazyAllOrders = React.lazy(() => import('./components/Dashboard/AllOrders/
 const LazyUserHome = React.lazy(() => import('./components/Dashboard/UserHome/UserHome'));
 const LazyOrderHistory = React.lazy(() => import('./components/Dashboard/OrderHistory/OrderHistory'));
 const LazyMyProfile = React.lazy(() => import('./components/Dashboard/MyProfile/MyProfile'));
+const LazyMyPreorders = React.lazy(() => import('./components/Dashboard/MyPreorders/MyPreorders'));
+const LazyAdminPreorders = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminPreorders'));
+const LazyAdminPreorderDetail = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminPreorderDetail'));
+const LazyPreorderSettings = React.lazy(() => import('./components/Dashboard/AdminPreorders/PreorderSettings'));
+const LazyAdminPreorderPayments = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminPreorderPayments'));
+const LazyAdminPreorderGroups = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminPreorderGroups'));
+const LazyAdminBackInStock = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminBackInStock'));
+const LazyAdminBookDrafts = React.lazy(() => import('./components/Dashboard/AdminPreorders/AdminBookDrafts'));
 
 // Home was previously imported eagerly here (not through React.lazy like
 // every other route) - since main.jsx's top-level imports are never lazy
@@ -157,6 +167,14 @@ const router = createBrowserRouter([
         path: '/checkout',
         element: <React.Suspense fallback={<Loading />}><LazyCheckout /></React.Suspense>
       },
+      {
+        path: '/pre-order',
+        element: <React.Suspense fallback={<Loading />}><LazyPreOrderPage /></React.Suspense>
+      },
+      {
+        path: '/pre-order/status/:number?',
+        element: <React.Suspense fallback={<Loading />}><LazyPreOrderStatus /></React.Suspense>
+      },
       // About / Contact / Terms / Privacy - text in src/content/sitePages.json
       ...['about', 'contact', 'terms', 'privacy'].map((page) => ({
         path: `/${page}`,
@@ -216,6 +234,38 @@ const router = createBrowserRouter([
       {
         path: 'myProfile',
         element: <React.Suspense fallback={<DashboardLoading />}><LazyMyProfile></LazyMyProfile></React.Suspense>
+      },
+      {
+        path: 'myPreorders',
+        element: <React.Suspense fallback={<DashboardLoading />}><LazyMyPreorders /></React.Suspense>
+      },
+      {
+        path: 'preorders',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorders /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'preorders/:id',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorderDetail /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'preorderSettings',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyPreorderSettings /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'preorderPayments',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorderPayments /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'preorderGroups',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminPreorderGroups /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'backInStock',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminBackInStock /></AdminRoute></React.Suspense>
+      },
+      {
+        path: 'bookDrafts',
+        element: <React.Suspense fallback={<DashboardLoading />}><AdminRoute><LazyAdminBookDrafts /></AdminRoute></React.Suspense>
       }
     ]
 

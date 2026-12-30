@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import useBookData from '../../hooks/useBookData';
 import BookCard from '../BookCard/BookCard';
@@ -95,8 +95,16 @@ const SearchBook = () => {
                                         <div className="flex flex-col mx-auto items-center justify-center gap-4 border dark:border-gray-700 dark:text-white p-8 text-[18px] rounded font-semibold shadow-lg hover:scale-105 hover:duration-300 transition-all">
                                             <FaAmazon size={50} className="text-[#FF9900]" />
                                             <p className="text-black dark:text-white text-center">
-                                                Can&apos;t find it? Pre-order any book from Amazon through us.
+                                                Can&apos;t find a book? We&apos;ll check the price and availability for you.
                                             </p>
+                                            <Link
+                                                to={`/pre-order?q=${encodeURIComponent(searchTerm)}`}
+                                                className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-brand hover:bg-brand-hover text-white text-base font-semibold"
+                                                onClick={() => trackPixelEvent('Lead', { content_name: searchTerm, content_category: 'pre-order-search-fallback' })}
+                                            >
+                                                Request this book
+                                            </Link>
+                                            <p className="text-sm font-normal text-gray-600 dark:text-gray-400">or message us</p>
                                             <div className="flex flex-wrap items-center justify-center gap-3">
                                                 <a
                                                     href="https://m.me/bookoceanbd"

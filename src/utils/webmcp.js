@@ -106,7 +106,7 @@ const TOOLS = [
                 payment: 'Cash on delivery',
                 delivery: 'Nationwide. About 72 hours inside Dhaka, 3-4 days outside Dhaka.',
                 returns: 'Within 5 days if a book arrives damaged or the wrong item is received.',
-                preorders: 'Books not in stock can be pre-ordered from Amazon via Facebook Messenger (m.me/bookoceanbd).',
+                preorders: "Can't find a book? Send a free request at https://bookoceanbd.com/pre-order and we'll check the price and availability.",
                 address: 'Ullon Bazar, Rampura, Dhaka, Bangladesh',
                 contact: { phone: '+8801568175528', email: 'info@bookoceanbd.com', messenger: 'https://m.me/bookoceanbd' },
                 pages: Object.values(sitePages).map((p) => ({ title: p.title, url: `${SITE}${p.path}/` })),

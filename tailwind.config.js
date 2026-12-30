@@ -18,6 +18,7 @@ export default {
           DEFAULT: "#2563eb", // blue-600 - white text on it passes contrast (5.2:1)
           hover: "#1d4ed8", // blue-700
           soft: "#eff6ff", // blue-50
+          logo: "#38b6ff", // the logo's "OCEAN" blue - search box focus border
         },
         primary: "#151618", // near-black panel colour (mobile category menu)
       },

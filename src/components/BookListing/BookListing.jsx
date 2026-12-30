@@ -193,13 +193,13 @@ const BookListing = ({ category, author, title, description, canonicalPath, head
                                         {stockOnly && matching.length > 0 ? 'Nothing in stock here right now' : 'No books found'}
                                     </p>
                                     <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                                        {stockOnly && matching.length > 0 ? 'Turn off "In stock only", or message us to pre-order.' : 'Try another category, or message us and we\'ll find it for you.'}
+                                        {stockOnly && matching.length > 0 ? 'Turn off "In stock only", or send us a pre-order request.' : 'Try another category, or send a request and we\'ll check the price and availability for you.'}
                                     </p>
                                     <div className="mt-5 flex justify-center gap-3">
                                         {stockOnly && matching.length > 0
                                             ? <Button variant="secondary" onClick={() => updateParams({ stock: null, page: null })}>Show all books</Button>
                                             : <Button to="/books" variant="secondary">Browse all books</Button>}
-                                        <Button href="https://m.me/bookoceanbd" target="_blank" rel="noreferrer">Request a book</Button>
+                                        <Button to="/pre-order">Request a book</Button>
                                     </div>
                                 </div>
                             ) : (

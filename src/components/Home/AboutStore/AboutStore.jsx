@@ -34,7 +34,7 @@ const FAQS = [
     },
     {
         q: "Can I pre-order a book that isn't listed?",
-        a: "Yes. Send us the title on Messenger and we'll pre-order it from Amazon for you at the best price we can get.",
+        a: "Yes. Send a free pre-order request and we'll check the price and availability for you.",
     },
     {
         q: 'What is your return policy?',
@@ -57,7 +57,7 @@ const AboutStore = () => (
         <Helmet>
             <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
         </Helmet>
-        <div className="container mx-auto px-4 lg:px-0">
+        <div className="container mx-auto px-4 2xl:px-0">
             <div className="grid lg:grid-cols-2 gap-6">
                 {/* about */}
                 <div className="rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 md:p-8">
@@ -72,8 +72,7 @@ const AboutStore = () => (
                         </p>
                         <p>
                             Order from anywhere in the country with cash on delivery: around 72 hours inside Dhaka
-                            and 3-4 days outside Dhaka. Can&apos;t find a title? We can pre-order almost any book from
-                            Amazon for you.
+                            and 3-4 days outside Dhaka. Can&apos;t find a book? <Link to="/pre-order" className="font-medium text-blue-700 dark:text-blue-300 underline underline-offset-2">We&apos;ll check the price and availability for you.</Link>
                         </p>
                     </div>
                     <p className="mt-5 mb-3 text-sm font-semibold text-gray-900 dark:text-white">Popular categories</p>
@@ -82,7 +81,7 @@ const AboutStore = () => (
                             <li key={slug}>
                                 <Link
                                     to={`/books/${slug}`}
-                                    className="inline-block px-3 py-1.5 rounded-full text-sm bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50"
+                                    className="h-11 inline-flex items-center px-4 rounded-full text-sm bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 hover:bg-blue-100 dark:hover:bg-blue-900/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                                 >
                                     {label}
                                 </Link>
