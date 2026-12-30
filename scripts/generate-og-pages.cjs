@@ -418,8 +418,35 @@ async function main() {
   console.log(`[generate-og-pages] wrote sitemap.xml with ${STATIC_ROUTES.length} static + ${new Set(books.map((b) => b.category)).size} category + ${ok} book URLs.`);
 }
 
-main().catch((err) => {
-  // never fail the build over this - a missing preview page is much better
-  // than a broken deploy
-  console.error("[generate-og-pages] failed, continuing anyway:", err.message);
-});
+// Every file the web server must read has to be readable by "others":
+// files 644, folders 755. A file copied from public/ keeps its permissions,
+// and the upload keeps them too - robots.txt, sitemap.xml, ads.txt and
+// .htaccess once went up as owner-only (700) and Hostinger answered 403.
+function makeReadable(dir) {
+  let fixed = 0;
+  const walk = (d) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      const want = entry.isDirectory() ? 0o755 : 0o644;
+      if ((fs.statSync(full).mode & 0o777) !== want) { fs.chmodSync(full, want); fixed++; }
+      if (entry.isDirectory()) walk(full);
+    }
+  };
+  walk(dir);
+  return fixed;
+}
+
+main()
+  .catch((err) => {
+    // never fail the build over this - a missing preview page is much better
+    // than a broken deploy
+    console.error("[generate-og-pages] failed, continuing anyway:", err.message);
+  })
+  .finally(() => {
+    try {
+      const fixed = makeReadable(DIST_DIR);
+      console.log(`[generate-og-pages] file permissions: ${fixed ? `${fixed} made readable` : "all readable"}.`);
+    } catch (err) {
+      console.error("[generate-og-pages] could not set file permissions:", err.message);
+    }
+  });

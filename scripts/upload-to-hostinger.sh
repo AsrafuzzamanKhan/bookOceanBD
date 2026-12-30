@@ -10,6 +10,11 @@
 # already starts inside public_html). Existing files are overwritten; old
 # files that are no longer in dist/ are left alone (harmless, and it keeps
 # browser tabs opened before the upload working).
+#
+# File permissions are uploaded as they are in dist/ (the build makes them
+# 644/755). The chmod at the end also fixes the root files that once went up
+# owner-only and made Hostinger answer 403 (robots.txt, sitemap.xml, ads.txt,
+# .htaccess).
 
 set -e
 USER_NAME="$1"
@@ -35,6 +40,9 @@ cd public_html;
 set cmd:fail-exit yes;
 echo Uploading into: ; pwd;
 mirror --reverse --parallel=8 --verbose=1 --exclude-glob .DS_Store '$DIST_DIR' .;
+set cmd:fail-exit no;
+echo Making key files readable by the web server ;
+chmod 644 .htaccess robots.txt sitemap.xml sitemap.txt ads.txt _redirects llms.txt index.html;
 bye
 "
 echo "Done. Open https://bookoceanbd.com and press Cmd+Shift+R."
